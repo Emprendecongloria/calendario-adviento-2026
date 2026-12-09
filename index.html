@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enciende lo que ya sabes · Calendario de Adviento 2026 · Gloria Cárdenas</title>
+<meta name="claude:search" content="Calendario de adviento interactivo de 15 días con un árbol de luces conectadas como una red. Cada día se desbloquea a las 8 de la mañana hora de Colombia y abre un regalo con una acción de 10 minutos para crear un primer producto digital. Fondo negro con luces animadas en fucsia, dorado y azul; al final arma una ficha personal.">
+<meta name="description" content="15 días, 10 minutos al día. Del 10 al 24 de diciembre enciende una luz cada mañana y llega a Navidad con la ficha de tu primer producto digital.">
+<meta property="og:title" content="Enciende lo que ya sabes · Calendario de Adviento de Gloria Cárdenas">
+<meta property="og:description" content="15 luces, 10 minutos al día, y el 24 tienes la ficha de tu primer producto digital.">
+
+<!--
+  TIPOGRAFÍAS DE MARCA (Adobe Fonts)
+  Proyecto web de Adobe Fonts de Gloria (Benton Modern Display + Above the Beyond).
+  El dominio donde se publique la página debe estar añadido en ese proyecto.
+  Playfair Display y Allura quedan como respaldo si Adobe no carga.
+-->
+<link rel="stylesheet" href="https://use.typekit.net/sty0zgr.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Playfair+Display:wght@700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0&display=block" rel="stylesheet">
+
+<style>
+
+:root{
+  --negro:#07080b;
+  --negro-2:#0f1117;
+  --blanco:#ffffff;
+  --fucsia:#a61f51;
+  --fucsia-luz:#d23a72;
+  --azul:#024361;
+  --azul-luz:#0a6b96;
+  --dorado:#db972e;
+  --dorado-luz:#f3c06b;
+  --gris:#e9e9ee;
+  --gris-txt:#b9bcc8;
+  --f-titulo:"benton-modern-display","Playfair Display",Georgia,serif;
+  --f-script:"above-the-beyond","Allura",cursive;
+  --f-texto:"Poppins",system-ui,sans-serif;
+  --radio:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--f-texto);
+  background:var(--negro);
+  color:var(--blanco);
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+.ms{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;font-size:1.25em;line-height:1;
+  display:inline-block;vertical-align:middle;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";
+  font-variation-settings:"FILL" 1,"wght" 400,"GRAD" 0,"opsz" 24;user-select:none}
+.script{font-family:var(--f-script);font-weight:400;color:var(--dorado);font-size:1.35em;line-height:0;position:relative;top:.1em;z-index:1;white-space:nowrap;
+  letter-spacing:0;text-transform:none}
+h1,h2,h3{font-family:var(--f-titulo);font-weight:700;line-height:1.05;letter-spacing:-.01em}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--dorado-luz);outline-offset:3px;border-radius:8px}
+
+/* ---------- Fondo vivo ---------- */
+#luces{position:fixed;inset:0;z-index:0;pointer-events:none}
+.aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(40% 35% at 15% 20%, rgba(2,67,97,.55), transparent 70%),
+    radial-gradient(35% 30% at 85% 30%, rgba(166,31,81,.35), transparent 70%),
+    radial-gradient(45% 40% at 50% 95%, rgba(219,151,46,.12), transparent 70%);
+  filter:blur(10px);animation:aurora 18s ease-in-out infinite alternate}
+@keyframes aurora{to{transform:translate3d(2%,-3%,0) scale(1.06)}}
+main,header,footer{position:relative;z-index:1}
+
+/* ---------- Encabezado ---------- */
+.hero{min-height:92vh;display:grid;place-items:center;text-align:center;padding:5rem 1.25rem 3rem}
+.hero-inner{max-width:880px;width:100%;min-width:0}
+.firma{display:inline-flex;align-items:center;gap:.5rem;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gris-txt);border:1px solid rgba(255,255,255,.14);padding:.45rem 1rem;border-radius:999px;
+  background:rgba(255,255,255,.03);backdrop-filter:blur(6px)}
+.firma .ms{color:var(--dorado);font-size:1.1rem}
+.hero h1{font-size:clamp(2.6rem,7.5vw,5.6rem);margin:1.4rem 0 1.8rem}
+.hero h1 .linea{display:block;overflow:hidden;padding:.05em 0 .1em}
+.hero h1 .linea:nth-child(2){overflow:visible;margin-top:-.38em;position:relative;z-index:2}
+.hero h1 .linea>span{display:inline-block;transform:translateY(110%);animation:sube 1s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .linea:nth-child(2)>span{transform:translateY(.4em);opacity:0;animation:sube 1.1s .25s cubic-bezier(.2,.8,.2,1) forwards,aparece 1.1s .25s forwards}
+@keyframes sube{to{transform:none}}
+.hero h1 .script{font-size:clamp(3.4rem,10vw,6.8rem);line-height:1;top:0;margin:0;display:inline-block;padding:0 .15em;white-space:nowrap;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.hero p.sub{font-size:clamp(1rem,2.2vw,1.2rem);color:var(--gris-txt);max-width:620px;margin:0 auto;opacity:0;
+  animation:aparece 1s .6s forwards}
+@keyframes aparece{to{opacity:1}}
+.contador{margin:2.2rem auto 0;display:inline-flex;flex-direction:column;align-items:center;gap:.6rem;opacity:0;animation:aparece 1s .9s forwards}
+.contador .etiqueta{font-size:.82rem;color:var(--gris-txt);display:flex;align-items:center;gap:.4rem}
+.contador .etiqueta .ms{color:var(--fucsia-luz)}
+.reloj{display:flex;gap:.6rem}
+.reloj div{min-width:68px;padding:.7rem .5rem;border-radius:16px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.1)}
+.reloj b{display:block;font-family:var(--f-titulo);font-size:1.9rem;line-height:1;font-variant-numeric:tabular-nums}
+.reloj small{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gris-txt)}
+.cta-fila{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-top:2rem;opacity:0;animation:aparece 1s 1.1s forwards}
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.95rem 1.5rem;border-radius:999px;border:0;
+  font-weight:600;font-size:.98rem;text-decoration:none;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-fucsia{background:var(--fucsia);color:#fff;box-shadow:0 10px 30px -10px rgba(166,31,81,.8)}
+.btn-fucsia:hover{background:var(--fucsia-luz)}
+.btn-dorado{background:var(--dorado);color:var(--negro);box-shadow:0 10px 30px -10px rgba(219,151,46,.7)}
+.btn-dorado:hover{background:var(--dorado-luz)}
+.btn-linea{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.25)}
+.btn-linea:hover{border-color:var(--dorado);color:var(--dorado-luz)}
+.bajar{margin-top:3rem;color:var(--gris-txt);font-size:.8rem;display:flex;flex-direction:column;align-items:center;gap:.2rem;
+  text-decoration:none;opacity:0;animation:aparece 1s 1.4s forwards}
+.bajar .ms{animation:flota 2s ease-in-out infinite}
+@keyframes flota{50%{transform:translateY(6px)}}
+
+/* ---------- Secciones ---------- */
+section{padding:4.5rem 1.25rem}
+.contenedor{max-width:1100px;margin:0 auto}
+.titulo-seccion{text-align:center;margin-bottom:2.5rem}
+.titulo-seccion h2{font-size:clamp(2rem,4.6vw,3.2rem)}
+.titulo-seccion p{color:var(--gris-txt);max-width:600px;margin:1.6rem auto 0}
+.revelar{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.revelar.visible{opacity:1;transform:none}
+
+/* ---------- Árbol / red de luces ---------- */
+.arbol-zona{display:grid;grid-template-columns:1fr 300px;gap:2.5rem;align-items:center}
+.arbol{position:relative;width:min(560px,100%);aspect-ratio:100/118;margin:0 auto}
+.arbol svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.red line{stroke:rgba(255,255,255,.08);stroke-width:1;vector-effect:non-scaling-stroke}
+.guirnalda path{fill:none;stroke-width:2.2;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.guirnalda .base{stroke:rgba(255,255,255,.14);stroke-dasharray:2 6}
+.guirnalda .hecha{stroke:var(--dorado);filter:drop-shadow(0 0 4px rgba(243,192,107,.8));
+  opacity:0;transition:opacity 1.2s ease}
+.guirnalda .hecha.on{opacity:1}
+.tronco{position:absolute;left:50%;bottom:-1%;transform:translateX(-50%);width:14%;aspect-ratio:1;display:grid;place-items:center}
+.tronco .ms{font-size:clamp(2rem,6vw,3rem);color:var(--fucsia-luz);filter:drop-shadow(0 0 12px rgba(166,31,81,.7))}
+
+.nodo{position:absolute;transform:translate(-50%,-50%);width:clamp(44px,10.5vw,58px);aspect-ratio:1;border-radius:50%;
+  border:1.5px solid rgba(255,255,255,.18);background:radial-gradient(circle at 35% 30%,#22252f,#0c0d12);
+  color:var(--gris-txt);display:grid;place-items:center;font-family:var(--f-titulo);font-weight:700;
+  font-size:clamp(1rem,2.6vw,1.3rem);transition:transform .3s,box-shadow .3s,border-color .3s,background .3s;
+  opacity:0;animation:nace .6s cubic-bezier(.2,.8,.2,1.4) forwards}
+@keyframes nace{from{opacity:0;transform:translate(-50%,-50%) scale(.3)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.nodo .candado{position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;border-radius:50%;background:var(--negro-2);
+  border:1px solid rgba(255,255,255,.15);display:grid;place-items:center}
+.nodo .candado .ms{font-size:13px;color:var(--gris-txt)}
+.nodo.bloqueado{cursor:not-allowed}
+.nodo.abierto{color:#fff;border-color:var(--fucsia-luz);
+  background:radial-gradient(circle at 35% 30%,var(--fucsia-luz),var(--fucsia) 55%,#5e0f2d);
+  box-shadow:0 0 0 0 rgba(210,58,114,.6),0 0 24px rgba(210,58,114,.55);animation:nace .6s cubic-bezier(.2,.8,.2,1.4) forwards,late 2.2s 1s infinite}
+@keyframes late{0%{box-shadow:0 0 0 0 rgba(210,58,114,.55),0 0 24px rgba(210,58,114,.5)}
+  70%{box-shadow:0 0 0 16px rgba(210,58,114,0),0 0 24px rgba(210,58,114,.5)}
+  100%{box-shadow:0 0 0 0 rgba(210,58,114,0),0 0 24px rgba(210,58,114,.5)}}
+.nodo.hecho{color:var(--negro);border-color:var(--dorado-luz);
+  background:radial-gradient(circle at 35% 30%,#ffe3a8,var(--dorado) 55%,#8a5a12);
+  box-shadow:0 0 26px rgba(243,192,107,.75)}
+.nodo.hecho .check{position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;border-radius:50%;background:var(--negro);
+  border:1px solid var(--dorado);display:grid;place-items:center}
+.nodo.hecho .check .ms{font-size:14px;color:var(--dorado-luz)}
+.nodo:not(.bloqueado):hover{transform:translate(-50%,-50%) scale(1.12)}
+.nodo.estrella{width:clamp(62px,15vw,86px);border:0;background:none;box-shadow:none;animation:nace .6s forwards}
+.nodo.estrella .ms{font-size:clamp(3.4rem,12vw,5rem);color:#3a3d48;transition:color .6s,filter .6s}
+.nodo.estrella.abierto .ms,.nodo.estrella.hecho .ms{color:var(--dorado-luz);filter:drop-shadow(0 0 18px rgba(243,192,107,.9));animation:gira 8s linear infinite}
+.nodo.estrella .num25{position:absolute;font-size:.75rem;color:var(--negro);font-family:var(--f-texto);font-weight:700;top:52%}
+.nodo.estrella.bloqueado .num25{color:var(--gris-txt)}
+@keyframes gira{to{transform:rotate(360deg)}}
+.chispa{position:absolute;width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:5}
+
+.tip{position:absolute;z-index:6;transform:translate(-50%,calc(-100% - 38px));background:var(--blanco);color:var(--negro);
+  font-size:.78rem;padding:.45rem .75rem;border-radius:10px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s;
+  box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.tip.ver{opacity:1}
+.tip b{color:var(--fucsia)}
+
+/* Panel lateral del árbol */
+.panel{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--radio);padding:1.6rem;backdrop-filter:blur(8px)}
+.anillo{position:relative;width:150px;height:150px;margin:0 auto 1rem}
+.anillo svg{transform:rotate(-90deg)}
+.anillo circle{fill:none;stroke-width:10}
+.anillo .fondo{stroke:rgba(255,255,255,.08)}
+.anillo .valor{stroke:url(#gradAnillo);stroke-linecap:round;transition:stroke-dashoffset 1.2s ease}
+.anillo .centro{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.anillo .centro b{font-family:var(--f-titulo);font-size:2.4rem;line-height:1}
+.anillo .centro small{display:block;font-size:.7rem;color:var(--gris-txt);letter-spacing:.08em;text-transform:uppercase}
+.panel h3{font-size:1.3rem;text-align:center;margin:.6rem 0 .6rem}
+.panel h3 .script{font-size:1.25em}
+.panel p{font-size:.88rem;color:var(--gris-txt);text-align:center}
+.leyenda{display:grid;gap:.6rem;margin-top:1.2rem;font-size:.83rem}
+.leyenda span{display:flex;align-items:center;gap:.6rem;color:var(--gris-txt)}
+.leyenda i{width:16px;height:16px;border-radius:50%;flex:none}
+.l-b{background:#1c1e26;border:1px solid rgba(255,255,255,.2)}
+.l-a{background:var(--fucsia);box-shadow:0 0 10px var(--fucsia)}
+.l-h{background:var(--dorado);box-shadow:0 0 10px var(--dorado)}
+.saludo-nombre{margin-top:1.2rem;display:flex;gap:.5rem}
+.saludo-nombre input{flex:1;min-width:0}
+
+/* ---------- Cómo funciona ---------- */
+.reglas{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.regla{padding:1.8rem 1.5rem;border-radius:var(--radio);background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);
+  transition:transform .4s,border-color .4s}
+.regla:hover{transform:translateY(-6px);border-color:rgba(219,151,46,.5)}
+.regla .ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:1rem}
+.regla:nth-child(1) .ico{background:rgba(166,31,81,.2);color:var(--fucsia-luz)}
+.regla:nth-child(2) .ico{background:rgba(2,67,97,.45);color:#5cc0e8}
+.regla:nth-child(3) .ico{background:rgba(219,151,46,.18);color:var(--dorado-luz)}
+.regla .ico .ms{font-size:1.7rem}
+.regla h3{font-size:1.35rem;margin-bottom:.4rem}
+.regla p{color:var(--gris-txt);font-size:.92rem}
+
+/* ---------- Ruta 5 pasos ---------- */
+.ruta{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;counter-reset:paso;position:relative}
+.ruta::before{content:"";position:absolute;left:5%;right:5%;top:34px;height:2px;
+  background:linear-gradient(90deg,var(--fucsia),var(--dorado),var(--azul-luz));opacity:.5}
+.paso{text-align:center;position:relative;padding:0 .3rem}
+.paso .n{width:68px;height:68px;margin:0 auto .9rem;border-radius:50%;display:grid;place-items:center;background:var(--negro);
+  border:2px solid var(--dorado);font-family:var(--f-titulo);font-size:1.6rem;font-weight:700;position:relative;z-index:1}
+.paso h3{font-size:1.1rem;margin-bottom:.3rem}
+.paso p{font-size:.8rem;color:var(--gris-txt)}
+.paso small{display:inline-block;margin-top:.5rem;font-size:.7rem;color:var(--dorado-luz);letter-spacing:.06em}
+
+/* ---------- Carta ---------- */
+.carta{max-width:760px;margin:0 auto;text-align:center;padding:3rem 2rem;border-radius:28px;position:relative;
+  background:linear-gradient(160deg,rgba(2,67,97,.45),rgba(166,31,81,.2));border:1px solid rgba(255,255,255,.1)}
+.carta .comillas{font-family:var(--f-titulo);font-size:5rem;line-height:.6;color:var(--dorado);display:block;height:2.2rem}
+.carta p{font-size:clamp(1.05rem,2.2vw,1.3rem)}
+.carta .autora{margin-top:1.2rem;font-family:var(--f-script);font-size:2.4rem;color:var(--dorado-luz)}
+
+footer{padding:3rem 1.25rem 4rem;text-align:center;color:var(--gris-txt);font-size:.85rem;border-top:1px solid rgba(255,255,255,.07)}
+footer .lema{font-family:var(--f-titulo);font-size:1.3rem;color:#fff;margin-bottom:.4rem}
+footer .lema .script{font-size:1.8em}
+
+/* ---------- Regalo (modal) ---------- */
+.velo{position:fixed;inset:0;z-index:50;background:rgba(3,4,6,.72);backdrop-filter:blur(6px);display:none;
+  align-items:center;justify-content:center;padding:1rem}
+.velo.ver{display:flex;animation:aparece .3s forwards}
+.regalo{width:min(720px,100%);max-height:92vh;overflow:auto;background:var(--negro-2);border-radius:28px;position:relative;
+  border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 120px rgba(0,0,0,.6);transform-origin:50% 100%;
+  animation:abre .55s cubic-bezier(.2,.8,.2,1.15)}
+@keyframes abre{from{transform:translateY(40px) scale(.92);opacity:0}to{transform:none;opacity:1}}
+.lazo{position:sticky;top:0;height:0;z-index:3;pointer-events:none}
+.lazo::before,.lazo::after{content:"";position:absolute;top:0;width:50%;height:100vh;max-height:92vh;
+  background:linear-gradient(90deg,var(--fucsia),#7d1440);animation:desata .8s .15s cubic-bezier(.7,0,.3,1) forwards}
+.lazo::before{left:0;border-radius:28px 0 0 28px}
+.lazo::after{right:0;border-radius:0 28px 28px 0;background:linear-gradient(270deg,var(--fucsia),#7d1440)}
+@keyframes desata{to{transform:translateX(var(--sale,-102%))}}
+.lazo::after{--sale:102%}
+.moño{position:absolute;left:50%;top:40px;transform:translateX(-50%);z-index:4;color:var(--dorado-luz);
+  animation:moño .6s .1s forwards}
+.moño .ms{font-size:4rem;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+@keyframes moño{to{transform:translate(-50%,-60px) scale(.4);opacity:0}}
+.regalo-cab{padding:2rem 2rem 1.2rem;background:linear-gradient(160deg,rgba(2,67,97,.5),transparent 70%)}
+.cerrar{position:absolute;top:14px;right:14px;z-index:5;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.15);
+  background:rgba(0,0,0,.4);color:#fff;display:grid;place-items:center}
+.cerrar:hover{border-color:var(--dorado)}
+.chip{display:inline-flex;align-items:center;gap:.35rem;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:.35rem .75rem;border-radius:999px;background:rgba(166,31,81,.25);color:#ffb3cd;font-weight:600}
+.chip.dorado{background:rgba(219,151,46,.18);color:var(--dorado-luz)}
+.regalo-cab .dia{font-size:.85rem;color:var(--gris-txt);margin-top:1rem}
+.regalo-cab h2{font-size:clamp(2rem,5.5vw,2.9rem);margin-top:.2rem}
+.regalo-cuerpo{padding:.6rem 2rem 2rem}
+.regalo-cuerpo>*+*{margin-top:1.1rem}
+.regalo-cuerpo p{color:#dfe1e8}
+.regalo-cuerpo strong{color:#fff}
+.bloque{border-radius:18px;padding:1.2rem 1.3rem;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.bloque-tit{display:flex;align-items:center;gap:.5rem;font-weight:600;font-size:.95rem;margin-bottom:.6rem}
+.bloque-tit .ms{color:var(--dorado-luz)}
+.accion{border-color:rgba(219,151,46,.45);background:linear-gradient(160deg,rgba(219,151,46,.1),rgba(255,255,255,.02))}
+.frase{font-family:var(--f-titulo);font-size:1.35rem;line-height:1.3;text-align:center;padding:.6rem 1rem;color:#fff}
+.frase::before,.frase::after{content:"—";color:var(--dorado);margin:0 .4rem}
+.media audio,.media video{width:100%;border-radius:14px;margin-top:.3rem}
+.media video{max-height:60vh;background:#000}
+label.campo{display:block;font-size:.88rem;font-weight:500;margin:.9rem 0 .35rem;color:#fff}
+textarea,input[type=text],input[type=date]{width:100%;font:inherit;font-size:.95rem;color:#fff;background:rgba(0,0,0,.35);
+  border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:.8rem .95rem;resize:vertical;transition:border-color .2s}
+textarea:focus,input:focus{outline:none;border-color:var(--dorado)}
+input[type=date]{color-scheme:dark}
+.guardado{font-size:.75rem;color:var(--gris-txt);display:flex;align-items:center;gap:.3rem;margin-top:.4rem;opacity:0;transition:opacity .3s}
+.guardado.ver{opacity:1}
+.prompt{position:relative;background:rgba(2,67,97,.35);border:1px solid rgba(92,192,232,.25)}
+.prompt pre{white-space:pre-wrap;font-family:var(--f-texto);font-size:.86rem;color:#d6ecf6}
+.copiar{margin-top:.8rem;font-size:.85rem;padding:.6rem 1rem}
+.si-no{display:grid;gap:.6rem}
+.pregunta{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem .9rem;border-radius:14px;
+  background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.08);font-size:.9rem}
+.pregunta .opc{display:flex;gap:.4rem;flex:none}
+.pregunta button{border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;border-radius:999px;padding:.35rem .9rem;font-size:.82rem}
+.pregunta button[aria-pressed=true].si{background:var(--azul-luz);border-color:var(--azul-luz)}
+.pregunta button[aria-pressed=true].no{background:var(--fucsia);border-color:var(--fucsia)}
+.resultado{display:none}
+.resultado.ver{display:block;animation:aparece .5s forwards}
+.formatos{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.7rem}
+.formato{text-align:left;padding:1rem;border-radius:16px;background:rgba(0,0,0,.3);border:1.5px solid rgba(255,255,255,.1);color:#fff;
+  transition:border-color .2s,transform .2s}
+.formato:hover{transform:translateY(-2px)}
+.formato[aria-pressed=true]{border-color:var(--dorado);background:rgba(219,151,46,.12)}
+.formato .ms{color:var(--dorado-luz);font-size:1.6rem}
+.formato b{display:block;margin:.4rem 0 .2rem;font-size:.95rem}
+.formato small{color:var(--gris-txt);font-size:.78rem;display:block}
+.pie-regalo{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:space-between;align-items:center;padding:1.2rem 2rem 2rem;border-top:1px solid rgba(255,255,255,.07)}
+.pie-regalo .nota{font-size:.8rem;color:var(--gris-txt);max-width:340px}
+
+/* Traductor de expertise */
+.buscador{position:relative}
+.buscador .ms{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:var(--gris-txt)}
+.buscador input{padding-left:2.6rem}
+.filtros{display:flex;flex-wrap:wrap;gap:.4rem;margin:.8rem 0}
+.filtros button{border:1px solid rgba(255,255,255,.18);background:transparent;color:#fff;border-radius:999px;padding:.4rem .85rem;font-size:.8rem}
+.filtros button[aria-pressed=true]{background:var(--azul);border-color:var(--azul-luz)}
+.oficios{display:grid;gap:.6rem;max-height:420px;overflow:auto;padding-right:.2rem}
+.oficio{border-radius:16px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.08);overflow:hidden}
+.oficio>button{width:100%;display:flex;align-items:center;gap:.7rem;padding:.85rem 1rem;background:none;border:0;color:#fff;text-align:left;font-size:.92rem;font-weight:500}
+.oficio>button .ms:first-child{color:var(--dorado-luz)}
+.oficio>button .flecha{margin-left:auto;transition:transform .3s;color:var(--gris-txt)}
+.oficio.abierta>button .flecha{transform:rotate(180deg)}
+.ideas{display:none;padding:0 1rem 1rem;gap:.5rem}
+.oficio.abierta .ideas{display:grid;animation:aparece .4s forwards}
+.idea{text-align:left;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:#fff;border-radius:12px;padding:.7rem .85rem;
+  display:grid;gap:.15rem;transition:border-color .2s,background .2s}
+.idea:hover{border-color:rgba(219,151,46,.6)}
+.idea[aria-pressed=true]{border-color:var(--dorado);background:rgba(219,151,46,.14)}
+.idea b{font-size:.9rem;font-weight:500}
+.idea small{font-size:.75rem;color:var(--dorado-luz);display:flex;align-items:center;gap:.3rem}
+.idea small .ms{font-size:1rem}
+.sin-oficio{font-size:.85rem;color:var(--gris-txt)}
+
+/* Calculadora */
+.calc{display:grid;gap:.2rem}
+.calc .fila2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.niveles{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.niveles button{border:1.5px solid rgba(255,255,255,.12);background:rgba(0,0,0,.3);color:#fff;border-radius:14px;padding:.7rem .5rem;font-size:.82rem;line-height:1.3}
+.niveles button[aria-pressed=true]{border-color:var(--dorado);background:rgba(219,151,46,.14)}
+.niveles button .ms{display:block;margin:0 auto .3rem;color:var(--dorado-luz)}
+.precios{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1rem}
+.precio{border-radius:18px;padding:1rem .7rem;text-align:center;background:rgba(0,0,0,.35);border:1.5px solid rgba(255,255,255,.1);color:#fff;
+  transition:transform .25s,border-color .25s}
+.precio:hover{transform:translateY(-3px)}
+.precio.reco{border-color:var(--fucsia-luz);background:linear-gradient(160deg,rgba(166,31,81,.35),rgba(0,0,0,.3))}
+.precio[aria-pressed=true]{border-color:var(--dorado);box-shadow:0 0 24px rgba(219,151,46,.35)}
+.precio small{display:block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gris-txt)}
+.precio b{display:block;font-family:var(--f-titulo);font-size:clamp(1.5rem,5vw,2.1rem);line-height:1.1;margin:.3rem 0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.precio span{font-size:.72rem;color:#dfe1e8;display:block}
+.lectura{margin-top:.9rem;font-size:.86rem;color:#dfe1e8;display:flex;gap:.5rem;align-items:flex-start}
+.lectura .ms{color:var(--dorado-luz);flex:none}
+
+/* Ficha final */
+.ficha{background:#fff;color:#1b1c22;border-radius:22px;padding:2rem;position:relative;overflow:hidden}
+.ficha::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;background:linear-gradient(90deg,var(--fucsia),var(--dorado),var(--azul))}
+.ficha h3{font-family:var(--f-titulo);font-size:1.8rem;color:var(--azul)}
+.ficha h3 .script{color:var(--fucsia)}
+.ficha dl{display:grid;gap:.9rem;margin-top:1.2rem}
+.ficha dt{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--fucsia);font-weight:600;display:flex;align-items:center;gap:.35rem}
+.ficha dd{font-size:.98rem;white-space:pre-wrap;border-bottom:1px dashed #d8d9e0;padding-bottom:.6rem}
+.ficha dd.vacio{color:#9a9cab;font-style:italic}
+.ficha .firma-ficha{margin-top:1.2rem;text-align:right;font-family:var(--f-script);font-size:1.8rem;color:var(--fucsia)}
+
+.aviso{position:fixed;left:50%;bottom:24px;transform:translate(-50%,200%);visibility:hidden;z-index:80;background:var(--blanco);color:var(--negro);
+  padding:.85rem 1.2rem;border-radius:16px;font-size:.9rem;display:flex;align-items:center;gap:.6rem;
+  box-shadow:0 20px 50px rgba(0,0,0,.5);transition:transform .5s cubic-bezier(.2,.8,.2,1.2);max-width:92vw}
+.aviso.ver{transform:translate(-50%,0);visibility:visible}
+.aviso .ms{color:var(--fucsia)}
+.modo-prueba{position:fixed;top:12px;left:12px;z-index:90;background:var(--dorado);color:var(--negro);font-size:.75rem;font-weight:600;
+  padding:.4rem .8rem;border-radius:999px}
+
+@media (max-width:900px){
+  .arbol-zona{grid-template-columns:1fr}
+  .reglas{grid-template-columns:1fr}
+  .ruta{grid-template-columns:1fr;gap:1.2rem;text-align:left}
+  .ruta::before{left:33px;right:auto;top:10px;bottom:10px;width:2px;height:auto;background:linear-gradient(180deg,var(--fucsia),var(--dorado),var(--azul-luz))}
+  .paso{display:grid;grid-template-columns:68px 1fr;gap:1rem;text-align:left;align-items:center}
+  .paso .n{margin:0}
+}
+@media (max-width:560px){
+  .hero h1 .script{font-size:clamp(2.2rem,11.5vw,4rem)}
+  .regalo-cab,.regalo-cuerpo{padding-left:1.2rem;padding-right:1.2rem}
+  .pie-regalo{padding:1.2rem}
+  .pregunta{flex-direction:column;align-items:flex-start}
+  .reloj div{min-width:58px}
+  .calc .fila2,.niveles{grid-template-columns:1fr}
+  .precios{grid-template-columns:1fr}
+  .velo{padding:0;align-items:flex-end}
+  .regalo{border-radius:24px 24px 0 0;max-height:94vh}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .hero h1 .linea>span{transform:none}
+  .revelar{opacity:1;transform:none}
+}
+@media print{
+  body *{visibility:hidden}
+  #fichaImprimible,#fichaImprimible *{visibility:visible}
+  #fichaImprimible{position:absolute;left:0;top:0;width:100%}
+  .velo{background:none;backdrop-filter:none}
+  .regalo{box-shadow:none;border:0;max-height:none;overflow:visible}
+}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"></div>
+<canvas id="luces" aria-hidden="true"></canvas>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="firma"><span class="ms">redeem</span> un regalo de navidad de gloria cárdenas</span>
+    <h1>
+      <span class="linea"><span>15 días para encender</span></span>
+      <span class="linea"><span><span class="script">lo que ya sabes</span></span></span>
+    </h1>
+    <p class="sub">Del 10 al 24 de diciembre se enciende una luz cada mañana. Detrás de cada una hay una sola acción de 10 minutos. El 24 tendrás en tus manos la ficha de tu primer producto digital.</p>
+
+    <div class="contador" id="contador">
+      <span class="etiqueta"><span class="ms">schedule</span><span id="contadorTexto">La primera luz se enciende el 10 de diciembre</span></span>
+      <div class="reloj" id="reloj" aria-live="off">
+        <div><b id="cDias">00</b><small>días</small></div>
+        <div><b id="cHoras">00</b><small>horas</small></div>
+        <div><b id="cMin">00</b><small>min</small></div>
+        <div><b id="cSeg">00</b><small>seg</small></div>
+      </div>
+    </div>
+
+    <div class="cta-fila">
+      <a class="btn btn-fucsia" id="btnAviso" href="#" target="_blank" rel="noopener"><span class="ms">mail</span> Quiero el aviso cada mañana</a>
+      <a class="btn btn-linea" href="#arbol"><span class="ms">park</span> Ver mi árbol de luces</a>
+    </div>
+    <a class="bajar" href="#arbol" aria-label="Bajar al árbol"><span>desliza</span><span class="ms">keyboard_arrow_down</span></a>
+  </div>
+</header>
+
+<main>
+  <section id="arbol">
+    <div class="contenedor">
+      <div class="titulo-seccion revelar">
+        <h2>tu árbol de <span class="script">luces</span></h2>
+        <p>Cada luz es un paso pequeño. Cuando terminas la acción del día, la luz se vuelve dorada y se conecta con la siguiente, igual que las ideas en tu cabeza cuando por fin tienen orden.</p>
+      </div>
+
+      <div class="arbol-zona">
+        <div class="arbol revelar" id="arbolNodos">
+          <svg viewBox="0 0 100 118" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="gradAnillo" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#a61f51"/><stop offset="1" stop-color="#db972e"/>
+              </linearGradient>
+            </defs>
+            <g class="red" id="red"></g>
+            <g class="guirnalda" id="guirnalda"></g>
+          </svg>
+          <div class="tronco" aria-hidden="true"><span class="ms">featured_seasonal_and_gifts</span></div>
+          <div class="tip" id="tip" role="tooltip"></div>
+        </div>
+
+        <aside class="panel revelar">
+          <div class="anillo">
+            <svg viewBox="0 0 150 150" width="150" height="150" aria-hidden="true">
+              <circle class="fondo" cx="75" cy="75" r="62"/>
+              <circle class="valor" id="anilloValor" cx="75" cy="75" r="62" stroke-dasharray="389.6" stroke-dashoffset="389.6"/>
+            </svg>
+            <div class="centro"><div><b id="porcentaje">0%</b><small>tu producto</small></div></div>
+          </div>
+          <h3 id="panelTitulo">tu producto está <span class="script">en camino</span></h3>
+          <p id="panelTexto">Llevas 0 de 15 luces encendidas.</p>
+          <div class="leyenda">
+            <span><i class="l-b"></i> Bloqueada: se abre a las 8:00 a.m. (hora Colombia)</span>
+            <span><i class="l-a"></i> Abierta: tu acción te espera</span>
+            <span><i class="l-h"></i> Hecha: ya es parte de tu ficha</span>
+          </div>
+          <div class="saludo-nombre">
+            <input type="text" id="nombre" placeholder="¿Cómo te llamas?" aria-label="Tu nombre" maxlength="40">
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="contenedor">
+      <div class="titulo-seccion revelar">
+        <h2>sin agobios, <span class="script">sin prisa</span></h2>
+        <p>Esto no es otro curso. Es un plan pequeño que sí vas a terminar.</p>
+      </div>
+      <div class="reglas">
+        <article class="regla revelar">
+          <div class="ico"><span class="ms">wb_twilight</span></div>
+          <h3>una luz cada mañana</h3>
+          <p>Cada día se enciende una luz nueva a las 8:00 a.m., hora de Colombia. Si te llega el aviso por correo, no tienes que acordarte de nada.</p>
+        </article>
+        <article class="regla revelar">
+          <div class="ico"><span class="ms">timer</span></div>
+          <h3>10 minutos y listo</h3>
+          <p>Una sola acción al día. Nada que aprender: solo sacar lo que ya sabes. Lo que escribes se guarda en tu navegador.</p>
+        </article>
+        <article class="regla revelar">
+          <div class="ico"><span class="ms">favorite</span></div>
+          <h3>si te atrasas, no pasa nada</h3>
+          <p>Las luces se quedan encendidas esperándote. Puedes ponerte al día cuando quieras. Es mejor hecho que perfecto.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="contenedor">
+      <div class="titulo-seccion revelar">
+        <h2>tu ruta en <span class="script">5 pasos</span></h2>
+        <p>El mismo método con el que más de 50 personas aterrizaron sus ideas, en pasos de 10 minutos.</p>
+      </div>
+      <div class="ruta revelar">
+        <div class="paso"><div class="n">1</div><div><h3>tu tesoro escondido</h3><p>Descubres lo que ya sabes y puedes enseñar.</p><small>11 al 13 dic</small></div></div>
+        <div class="paso"><div class="n">2</div><div><h3>a quién ayudas</h3><p>Eliges a una persona concreta y su problema.</p><small>14 y 15 dic</small></div></div>
+        <div class="paso"><div class="n">3</div><div><h3>tu gran promesa</h3><p>Escribes el resultado que se lleva, en una frase.</p><small>16 y 17 dic</small></div></div>
+        <div class="paso"><div class="n">4</div><div><h3>dale forma</h3><p>Eliges el formato y lo divides en partes.</p><small>18 y 19 dic</small></div></div>
+        <div class="paso"><div class="n">5</div><div><h3>ponle precio e inicia</h3><p>Decides precio, lugar y fecha para publicar.</p><small>20 y 21 dic</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="carta revelar">
+      <span class="comillas">“</span>
+      <p>Yo también compré cursos y más cursos buscando el método fácil. Por eso este regalo es distinto: no necesitas mil cursos ni cientos de horas. Solo un plan claro, y alguien que te acompañe.</p>
+      <div class="autora">Gloria</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="lema">la tecnología se adapta a ti, <span class="script">no tú a ella</span></p>
+  <p>Gloria Cárdenas · Estrategia de producto digital · CenteIA</p>
+  <p>© 2026 Gloria Cárdenas</p>
+</footer>
+
+<!-- Regalo del día -->
+<div class="velo" id="velo" aria-hidden="true">
+  <div class="regalo" role="dialog" aria-modal="true" aria-labelledby="regaloTitulo" id="regalo">
+    <div class="lazo" aria-hidden="true"></div>
+    <div class="moño" aria-hidden="true"><span class="ms">featured_seasonal_and_gifts</span></div>
+    <button class="cerrar" id="cerrar" aria-label="Cerrar"><span class="ms">close</span></button>
+    <div id="regaloContenido"></div>
+  </div>
+</div>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"><span class="ms">auto_awesome</span><span id="avisoTexto"></span></div>
+
+<script>
+/* =========================================================
+   CONFIGURACIÓN · cambia aquí los enlaces, no en el resto
+   ========================================================= */
+const CONFIG = {
+  anio: 2026,
+  // 8:00 a.m. en Colombia (UTC-5, sin horario de verano) = 13:00 UTC
+  horaApertura_UTC: 13,
+  // Formulario de GHL para recibir el aviso diario
+  formularioGHL: "",
+  // Página de Señal 48 / lista de espera
+  senal48: "",
+  // Moneda que se muestra en la Calculadora de Precios
+  moneda: "USD",
+  // Audios y videos: pega la URL directa del .mp3 / .mp4 (o un enlace de Drive/YouTube)
+  medios: {
+    10: "", 11: "", 12: "", 22: "", 23: "", 24: "", 25: ""
+  },
+  // Receta del día 25 (opcional). Déjala vacía para ocultarla.
+  receta: { titulo: "", ingredientes: "", pasos: "" }
+};
+
+/* =========================================================
+   CONTENIDO DE CADA DÍA
+   ========================================================= */
+const DIAS = [
+ { d:10, paso:"Bienvenida", titulo:"dime dónde estás hoy", medio:"audio",
+   intro:`<p>Bienvenida. Antes de empezar, escucha esta carta: es la historia de cómo yo también me ahogué en cursos y en información.</p>`,
+   tipo:"quiz",
+   accion:`Responde estas 5 preguntas con un sí o un no, sin pensarlo demasiado. Tu primer <strong>no</strong> te dice por dónde empezar.`,
+   frase:"El problema nunca fuiste tú. Es el exceso de información." },
+
+ { d:11, paso:"Paso 1 · Tu tesoro escondido", titulo:"lo que a ti te parece normal", medio:"audio",
+   intro:`<p>Lo que a ti te parece normal, a otra persona le puede ahorrar meses. Y tu tesoro no tiene que ser una carrera o un título: también es lo que hiciste durante años sin que nadie te pagara por enseñarlo. Criar, administrar, cuidar, empezar de cero en otro país.</p>`,
+   accion:`Escribe <strong>una sola cosa</strong> que haces tan natural que crees que todo el mundo sabe hacerla.`,
+   campos:[{id:"natural",label:"Eso que me sale sin pensar y a otras les cuesta es…",ph:"Por ejemplo: organizar los papeles de toda la familia, calmar a un cliente enojado, hacer rendir el presupuesto…",filas:3}],
+   frase:"«Yo no sé nada especial» es la traba más común, y la más falsa." },
+
+ { d:12, paso:"Paso 1 · Tu tesoro escondido", titulo:"tu inventario en 10 minutos", medio:"audio",
+   intro:`<p>Lo que se queda en la cabeza se pierde. Pon un temporizador de 10 minutos y escribe sin corregir. Todavía no eliges producto, solo ves lo que hay.</p>`,
+   accion:`Completa tus tres listas cortas.`,
+   campos:[
+     {id:"sabe5",label:"5 cosas que sé hacer bien",ph:"1.\n2.\n3.\n4.\n5.",filas:5},
+     {id:"piden3",label:"3 cosas por las que la gente me pide ayuda o consejo",ph:"1.\n2.\n3.",filas:3},
+     {id:"supere1",label:"1 problema difícil que superé y que otra persona vive ahora",ph:"Cuéntalo en dos o tres líneas.",filas:3}
+   ],
+   prompt:`Actúa como una amiga experta en productos digitales que explica todo sin tecnicismos.
+Te voy a pegar 3 listas: cosas que sé hacer bien, cosas por las que me piden ayuda y un problema difícil que superé.
+Propónme 10 ideas de producto digital pequeño (guía corta, plantilla, checklist o mini taller) que yo pueda crear en pocos días con lo que ya sé. Para cada idea dime en una línea a quién ayudaría.
+
+Mis listas:
+[pega aquí tu inventario]`,
+   frase:"Ella propone, pero tú eliges: el tesoro es tuyo." },
+
+ { d:13, paso:"Paso 1 · Tu tesoro escondido", titulo:"subraya tu tesoro",
+   intro:`<p>Hoy usas mi <strong>Traductor de Expertise</strong>: busca tu profesión o lo que has vivido y mira cómo se traduce en productos pequeños que otras personas necesitan. Toca las ideas que te hagan decir «esto lo sé hacer».</p>`,
+   tipo:"traductor",
+   accion:`Elige 1 o 2 ideas en el Traductor y, con tu inventario de ayer, escribe lo que <strong>más te gustaría seguir enseñando</strong>.`,
+   campos:[{id:"tesoro",label:"Mi tesoro (1 o 2 cosas que quiero enseñar)",ph:"Lo que más me gustaría seguir enseñando es…",filas:3}],
+   frase:"Si llevas años viviéndolo, para la que está empezando tú ya eres la que sabe." },
+
+ { d:14, paso:"Paso 2 · A quién ayudas", titulo:"una persona, no «todo el mundo»",
+   intro:`<p>Un producto para todo el mundo no le habla a nadie. No es lo mismo «mujeres que quieren vender online» que «mujeres de 40 años en adelante, con experiencia y poco tiempo, que sienten que se les hizo tarde para lo digital». La segunda te lee y dice: soy yo.</p>`,
+   accion:`Describe a tu clienta ideal en 3 líneas y ponle nombre a una persona real que sea así.`,
+   campos:[
+     {id:"clienta",label:"Ella es… (edad, situación y cómo es su día a día)",ph:"Tiene unos… años, trabaja en… y su día es…",filas:3},
+     {id:"real",label:"Una persona real que es así se llama…",ph:"Nombre de alguien que conoces",filas:1}
+   ],
+   frase:"Cuando le hablas a una, las que se parecen a ella también llegan." },
+
+ { d:15, paso:"Paso 2 · A quién ayudas", titulo:"su problema, con sus palabras",
+   intro:`<p>Tu clienta ya te está diciendo lo que le pasa; solo hay que escucharla. Lee los comentarios que dejan mujeres como ella en redes, o pregúntale a esa persona real de ayer.</p>`,
+   accion:`Escribe su problema como ella lo diría y completa tu frase.`,
+   campos:[
+     {id:"problema",label:"Su problema, con sus propias palabras",ph:"«No sé por dónde empezar…»",filas:2},
+     {id:"ayudoA",label:"Ayudo a…",ph:"mujeres de 40 años en adelante con experiencia",filas:1},
+     {id:"quieren",label:"que quieren…",ph:"crear su primer producto digital",filas:1},
+     {id:"noSaben",label:"pero no saben…",ph:"por dónde empezar sin ahogarse en información",filas:1}
+   ],
+   prompt:`Quiero describir a mi clienta ideal sin palabras técnicas.
+Así es ella: [pega tus 3 líneas]
+Su problema, con sus palabras: [pega]
+
+Escríbeme 3 versiones de la frase «Ayudo a ___ que quieren ___ pero no saben ___». Que sean claras, cálidas y que ella diga «esto es para mí» al leerlas.`,
+   frase:"Tu clienta ya te está diciendo lo que le pasa." },
+
+ { d:16, paso:"Paso 3 · Tu gran promesa", titulo:"lo que cambia en su vida",
+   intro:`<p>La gente no compra información, compra un resultado. «Curso de cocina» no es una promesa, es un tema. «Prepara tu primer postre perfecto en una tarde, aunque nunca hayas encendido el horno» sí es una promesa: se entiende qué te llevas y cuánto te cuesta.</p>`,
+   accion:`Escribe el borrador de tu promesa en tres partes.`,
+   campos:[
+     {id:"podra",label:"Después de usar mi producto, mi clienta podrá…",ph:"tener un plan para su primer producto digital",filas:2},
+     {id:"sin",label:"sin…",ph:"ahogarse en información",filas:1},
+     {id:"gana",label:"Lo que gana o recupera (tiempo, tranquilidad, confianza) y en cuánto",ph:"y por fin disfrutar de su tiempo, en 5 pasos",filas:2}
+   ],
+   frase:"Una promesa pequeña y cumplible vende más que una gigante e imposible." },
+
+ { d:17, paso:"Paso 3 · Tu gran promesa", titulo:"léela en voz alta",
+   intro:`<p>Lee tu promesa en voz alta, o mejor: léesela a alguien. Si tiene que preguntarte «¿y eso qué es?», hay que simplificarla. Quita palabras grandes y promesas mágicas.</p>`,
+   accion:`Escribe tu promesa final en <strong>una sola frase</strong>.`,
+   campos:[{id:"promesa",label:"Mi gran promesa",ph:"Cómo [resultado] en [tiempo], sin [lo que teme]",filas:3}],
+   prompt:`Esta es la promesa de mi producto digital:
+[pega tu borrador]
+
+Hazla más simple y creíble. Quita palabras grandes y cualquier cosa que suene a magia. Dame 3 versiones de una sola frase que una persona entienda a la primera.`,
+   frase:"Si no se entiende a la primera, simplifícala." },
+
+ { d:18, paso:"Paso 4 · Dale forma", titulo:"elige tu formato",
+   intro:`<p>Elige el formato que puedes crear <strong>con lo que tienes hoy</strong>. Si no se puede crear en unos pocos días, es demasiado grande para ser tu primer producto. Tu primer producto no es tu obra maestra, es tu primera prueba.</p>`,
+   tipo:"formato",
+   accion:`Toca el formato que más se parece a ti.`,
+   frase:"Un producto pequeño, claro y terminado se vende. Uno enorme se queda en el cajón." },
+
+ { d:19, paso:"Paso 4 · Dale forma", titulo:"divídelo en partes",
+   intro:`<p>Divide tu promesa en 3 a 5 partes, una por cada paso que da tu clienta. Para cada parte piensa: qué explicas, un ejemplo y un ejercicio. Y tacha todo lo que no ayude a cumplir tu promesa: no se bota, se guarda para tu siguiente producto.</p>`,
+   accion:`Escribe las partes de tu producto, en orden.`,
+   campos:[{id:"partes",label:"Las partes de mi producto",ph:"1. …\n2. …\n3. …\n4. (opcional)\n5. (opcional)",filas:5}],
+   prompt:`Mi producto es un/a [formato] y su promesa es: [pega tu promesa].
+Divídelo en 3 a 5 partes en orden, una por cada paso que da mi clienta. Para cada parte dime qué explico, un ejemplo y un ejercicio. Señálame qué podría sobrar para que sea pequeño y se pueda terminar.`,
+   frase:"Si todo es importante, nada lo es." },
+
+ { d:20, paso:"Paso 5 · Ponle precio e inicia", titulo:"ponle precio",
+   intro:`<p>No estás cobrando tus años de experiencia: estás cobrando la entrada. Responde 4 preguntas en mi <strong>Calculadora de Precios</strong> y elige el precio que puedas defender con tranquilidad.</p>`,
+   tipo:"calculadora",
+   accion:`Responde las 4 preguntas y toca el precio que eliges. Puedes ajustarlo a mano abajo.`,
+   campos:[{id:"precio",label:"Mi precio de entrada",ph:"Por ejemplo: 19 USD",filas:1}],
+   frase:"No cobrar por miedo también es una decisión. Y te cuesta." },
+
+ { d:21, paso:"Paso 5 · Ponle precio e inicia", titulo:"fecha y compromiso",
+   intro:`<p>Un producto que no se publica no existe. Elige dónde lo vas a vender (una plataforma sencilla basta), ponle fecha dentro de los próximos 7 días y cuéntaselo a una persona. Así tu producto deja de ser intención y se vuelve compromiso.</p>`,
+   tipo:"compromiso",
+   accion:`Decide dónde, cuándo y a quién se lo cuentas.`,
+   campos:[
+     {id:"donde",label:"Lo voy a vender en…",ph:"Hotmart, mi web, WhatsApp, Instagram…",filas:1},
+     {id:"fecha",label:"Mi primer paso para publicarlo será el…",tipo:"date"},
+     {id:"cuento",label:"Se lo voy a contar a…",ph:"Nombre de una persona de confianza",filas:1}
+   ],
+   frase:"Perfecto no existe; publicado sí." },
+
+ { d:22, paso:"Confianza", titulo:"mejor hecho que perfecto", medio:"video",
+   intro:`<p>Me demoré un año grabando mi primer curso. Cuando por fin lo saqué, la inteligencia artificial me borró del mapa. Hoy te cuento lo que aprendí de eso, y por qué tu primer producto tiene que estar terminado, no perfecto.</p>`,
+   accion:`Escribe tu próximo paso pequeño: algo que puedas hacer mañana en menos de 15 minutos.`,
+   campos:[{id:"pasito",label:"Mi próximo paso pequeño",ph:"Mañana voy a…",filas:2}],
+   frase:"Tu producto tiene que estar terminado, aunque no sea perfecto." },
+
+ { d:23, paso:"Confianza", titulo:"la IA te devuelve tiempo", medio:"audio",
+   intro:`<p>No tienes que aprender a programar ni volverte experta en tecnología. La IA puede ser tu asistente: ordenar tus ideas, darte un primer borrador o responder las preguntas que siempre te hacen. Tú pones la experiencia y el corazón; ella, las horas que no tienes.</p>
+   <p>Ese es justo el camino que sigue después: crear tu producto con una app que te guía y, cuando estés lista, un agente que responde por ti en WhatsApp y correo, con tu voz.</p>`,
+   accion:`Piensa en tu semana. ¿Qué harías con 5 horas libres?`,
+   campos:[{id:"horas",label:"Con 5 horas libres a la semana yo…",ph:"…bailaría más, estaría con mi familia, crearía mi siguiente producto…",filas:2}],
+   prompt:`Tengo un pequeño negocio digital y poco tiempo.
+Estas son las tareas que más tiempo me quitan cada semana: [haz tu lista].
+Dime cuáles puede hacer o adelantar la IA por mí, explicado sin tecnicismos, y cuáles debo seguir haciendo yo para no perder mi toque humano.`,
+   frase:"La tecnología se adapta a ti, no tú a ella." },
+
+ { d:24, paso:"Tu regalo", titulo:"tu primer producto, en una ficha", tipo:"ficha", medio:"audio",
+   intro:`<p>Llegaste hasta aquí, y eso ya dice mucho de ti. Esta es la ficha de tu primer producto digital, armada con todo lo que escribiste estos días. Descárgala, imprímela y ponla donde la veas.</p>`,
+   frase:"No vendo cómo crear un producto digital. Vendo independencia." },
+
+ { d:25, paso:"Feliz Navidad", titulo:"gracias por encender tus luces", medio:"video", tipo:"navidad",
+   intro:`<p>Hoy no hay tarea. Solo quiero darte las gracias por regalarte estos días, y desearte una Navidad llena de calma, de familia y de algo dulce en la mesa.</p>`,
+   frase:"Tranquila, estoy aquí para ayudarte y guiarte, sin presiones." }
+];
+
+const PREGUNTAS = [
+  ["¿Sabes qué quieres enseñar o vender?","Paso 1, Tu tesoro escondido: haces un inventario de tu experiencia. Lo trabajamos del 11 al 13."],
+  ["¿Sabes a quién se lo quieres vender?","Paso 2, A quién ayudas: describes a una persona concreta y su problema. Lo trabajamos el 14 y el 15."],
+  ["¿Puedes decir en una frase qué resultado se lleva quien compre tu producto?","Paso 3, Tu gran promesa: escribes en una frase el resultado. Lo trabajamos el 16 y el 17."],
+  ["¿Has pensado qué formato tendrá tu producto y qué incluye?","Paso 4, Dale forma: eliges formato y lo divides en partes. Lo trabajamos el 18 y el 19."],
+  ["¿Sabes la capacidad de pago que tiene tu cliente potencial?","Paso 5, Ponle precio e inicia: precio, lugar y fecha. Lo trabajamos el 20 y el 21."]
+];
+
+
+/* Traductor de Expertise: profesión o experiencia → ideas de producto pequeño */
+const CATEGORIAS = {todos:"Todos", negocios:"Negocios", salud:"Salud y bienestar", creativo:"Creativos", profesional:"Servicios profesionales", vida:"Experiencia de vida"};
+const OFICIOS = [
+ {c:"negocios", ico:"trending_up", t:"Coach de negocios o consultora", ideas:[
+   ["Checklist para validar tu idea de negocio antes de invertir","Checklist"],
+   ["Plantilla de los 3 números que revisar cada semana","Pack de plantillas"],
+   ["Guía para ponerle precio a tus servicios sin miedo","Guía en PDF"],
+   ["Sesión 1:1 para ordenar tu negocio en 60 minutos","Sesión 1:1"]]},
+ {c:"salud", ico:"self_improvement", t:"Psicóloga, terapeuta o coach de vida", ideas:[
+   ["Audios cortos para calmar la ansiedad en el momento","Mini taller o audios"],
+   ["Guía para poner límites sin sentirte egoísta","Guía en PDF"],
+   ["Diario de 21 días para reconstruir tu autoestima","Pack de plantillas"],
+   ["Kit para acompañar un duelo que nadie valida","Mini kit"]]},
+ {c:"profesional", ico:"account_balance", t:"Contadora o asesora financiera", ideas:[
+   ["Plantilla para separar finanzas personales y del negocio","Pack de plantillas"],
+   ["Checklist para preparar tu declaración sin estrés","Checklist"],
+   ["Guía de inversión para empezar después de los 40","Guía en PDF"],
+   ["Sesión 1:1 para ordenar tus cuentas en una hora","Sesión 1:1"]]},
+ {c:"profesional", ico:"gavel", t:"Abogada o asesora legal", ideas:[
+   ["Pack de contratos básicos para emprendedoras","Pack de plantillas"],
+   ["Guía paso a paso para registrar tu marca","Guía en PDF"],
+   ["Checklist legal para vender en internet","Checklist"],
+   ["Mini taller: cobra lo que te deben sin abogado","Mini taller o audios"]]},
+ {c:"salud", ico:"nutrition", t:"Nutricionista o coach de salud", ideas:[
+   ["Menú de 7 días para comer bien después de los 40","Guía en PDF"],
+   ["Plantillas de meal prep para semanas ocupadas","Pack de plantillas"],
+   ["Guía de cocina antiinflamatoria para empezar","Guía en PDF"],
+   ["Checklist de la lista del súper saludable","Checklist"]]},
+ {c:"creativo", ico:"palette", t:"Diseñadora o creativa visual", ideas:[
+   ["Kit de identidad visual para quien no es diseñadora","Mini kit"],
+   ["Plantillas editables para redes con buen diseño","Pack de plantillas"],
+   ["Guía de colores para tu marca personal","Guía en PDF"],
+   ["Revisión 1:1 de tu imagen de marca","Sesión 1:1"]]},
+ {c:"negocios", ico:"campaign", t:"Especialista en marketing digital", ideas:[
+   ["Plantillas de correos para tu primera lista","Pack de plantillas"],
+   ["Guía para armar un embudo simple en una tarde","Guía en PDF"],
+   ["Checklist de las métricas que sí importan","Checklist"],
+   ["Mini taller: contenido que vende sin parecer vendedora","Mini taller o audios"]]},
+ {c:"negocios", ico:"schedule", t:"Coach de productividad o del tiempo", ideas:[
+   ["Planificador semanal para mujeres con muchos roles","Pack de plantillas"],
+   ["Guía para decir no sin culpa","Guía en PDF"],
+   ["Mini kit de herramientas que te ahorran horas","Mini kit"],
+   ["Audios de 5 minutos para empezar el día con foco","Mini taller o audios"]]},
+ {c:"creativo", ico:"photo_camera", t:"Fotógrafa o creadora de contenido", ideas:[
+   ["Guía para fotos profesionales con tu celular","Guía en PDF"],
+   ["Pack de presets para tus fotos","Pack de plantillas"],
+   ["Checklist para una sesión de fotos de marca","Checklist"],
+   ["Mini taller de luz natural en casa","Mini taller o audios"]]},
+ {c:"profesional", ico:"badge", t:"Recursos humanos o reclutadora", ideas:[
+   ["Plantilla de CV que destaca después de los 40","Pack de plantillas"],
+   ["Guía para reinventarte y cambiar de carrera","Guía en PDF"],
+   ["Checklist para tu perfil de LinkedIn","Checklist"],
+   ["Simulación 1:1 de entrevista de trabajo","Sesión 1:1"]]},
+ {c:"profesional", ico:"school", t:"Docente o formadora", ideas:[
+   ["Guía para que tus hijos estudien sin pelear","Guía en PDF"],
+   ["Pack de fichas de actividades para imprimir","Pack de plantillas"],
+   ["Mini taller para explicar fácil lo difícil","Mini taller o audios"],
+   ["Kit de estudio para adultos que vuelven a estudiar","Mini kit"]]},
+ {c:"creativo", ico:"bakery_dining", t:"Cocina, repostería o manualidades", ideas:[
+   ["Recetario de postres saludables para la familia","Guía en PDF"],
+   ["Mini taller grabado de tu receta estrella","Mini taller o audios"],
+   ["Calculadora de costos para vender lo que haces","Pack de plantillas"],
+   ["Kit para empezar tu emprendimiento desde casa","Mini kit"]]},
+ {c:"vida", ico:"flight_land", t:"Migré y empecé de cero en otro país", ideas:[
+   ["Checklist de trámites del primer mes en un país nuevo","Checklist"],
+   ["Guía para reinventarte profesionalmente al migrar","Guía en PDF"],
+   ["Audios para el duelo migratorio","Mini taller o audios"],
+   ["Sesión 1:1 para planificar tu llegada","Sesión 1:1"]]},
+ {c:"vida", ico:"family_restroom", t:"Mamá, cuidadora o administradora del hogar", ideas:[
+   ["Plantillas para organizar la casa y el presupuesto","Pack de plantillas"],
+   ["Guía para cuidar a un familiar sin descuidarte","Guía en PDF"],
+   ["Menú semanal económico con lista de compras","Pack de plantillas"],
+   ["Kit para volver a trabajar después de criar","Mini kit"]]}
+];
+
+const FORMATOS = [
+  {id:"Guía en PDF de 10 a 20 páginas", ico:"menu_book", si:"Sabes explicar un proceso paso a paso", t:"2 o 3 días"},
+  {id:"Pack de plantillas", ico:"dashboard_customize", si:"Tienes plantillas, listas o recursos que ya usas", t:"2 o 3 días"},
+  {id:"Mini taller grabado o audios cortos", ico:"mic", si:"Te gusta hablar más que escribir", t:"Una semana"},
+  {id:"Checklist o mini kit de herramientas", ico:"checklist", si:"Ayudas a resolver algo concreto", t:"1 o 2 días"},
+  {id:"Sesión 1:1 de 60 minutos con tu método", ico:"handshake", si:"Tienes mucha experiencia y poco tiempo", t:"Una tarde"}
+];
+
+/* Posiciones del árbol (x, y en un lienzo de 100 x 118) */
+const POS = {
+  10:[14,98],11:[32,98],12:[50,98],13:[68,98],14:[86,98],
+  15:[77,78],16:[59,78],17:[41,78],18:[23,78],
+  19:[32,58],20:[50,58],21:[68,58],
+  22:[59,39],23:[41,39],
+  24:[50,24],
+  25:[50,4]
+};
+
+/* =========================================================
+   ESTADO
+   ========================================================= */
+const CLAVE = "gc-adviento-2026";
+let estado = cargar();
+function cargar(){ try{ return JSON.parse(localStorage.getItem(CLAVE)) || {hechos:{},datos:{}}; }catch(e){ return {hechos:{},datos:{}}; } }
+function guardar(){ try{ localStorage.setItem(CLAVE, JSON.stringify(estado)); }catch(e){} }
+
+/* Modo prueba: ?vista=todo (o #vista-todo) abre todos los días · ?hoy=2026-12-15T09:00 simula una fecha (hora Colombia) */
+const qs = new URLSearchParams(location.search);
+const vistaTodo = qs.get("vista") === "todo" || location.hash === "#vista-todo";
+let desfase = 0;
+if (qs.get("hoy")) {
+  const sim = new Date(qs.get("hoy") + (/[zZ]|[+-]\d\d:?\d\d$/.test(qs.get("hoy")) ? "" : "-05:00"));
+  if (!isNaN(sim)) desfase = sim.getTime() - Date.now();
+}
+if (vistaTodo || desfase) {
+  const m = document.createElement("div"); m.className = "modo-prueba";
+  m.textContent = vistaTodo ? "Modo prueba: todo abierto" : "Modo prueba: fecha simulada";
+  document.body.appendChild(m);
+}
+const ahora = () => new Date(Date.now() + desfase);
+const apertura = d => new Date(Date.UTC(CONFIG.anio, 11, d, CONFIG.horaApertura_UTC, 0, 0));
+const abierto = d => vistaTodo || ahora() >= apertura(d);
+
+/* =========================================================
+   ÁRBOL
+   ========================================================= */
+const arbol = document.getElementById("arbolNodos");
+const red = document.getElementById("red");
+const guirnalda = document.getElementById("guirnalda");
+const tip = document.getElementById("tip");
+const SVGNS = "http://www.w3.org/2000/svg";
+
+function linea(a,b){
+  const l = document.createElementNS(SVGNS,"line");
+  l.setAttribute("x1",POS[a][0]); l.setAttribute("y1",POS[a][1]);
+  l.setAttribute("x2",POS[b][0]); l.setAttribute("y2",POS[b][1]);
+  red.appendChild(l);
+}
+function dibujarRed(){
+  // conexiones tipo red neuronal entre filas vecinas
+  const filas = [[10,11,12,13,14],[18,17,16,15],[19,20,21],[23,22],[24],[25]];
+  for (let i=0;i<filas.length-1;i++){
+    filas[i].forEach(a => filas[i+1].forEach(b => {
+      if (Math.abs(POS[a][0]-POS[b][0]) < 30) linea(a,b);
+    }));
+  }
+  // guirnalda que recorre los días en orden
+  for (let d=10; d<25; d++){
+    const [x1,y1] = POS[d], [x2,y2] = POS[d+1];
+    const mx = (x1+x2)/2, my = (y1+y2)/2 + (y1===y2 ? 4 : 2);
+    const dpath = `M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}`;
+    const base = document.createElementNS(SVGNS,"path");
+    base.setAttribute("d",dpath); base.setAttribute("class","base");
+    const hecha = document.createElementNS(SVGNS,"path");
+    hecha.setAttribute("d",dpath); hecha.setAttribute("class","hecha"); hecha.dataset.de = d;
+    guirnalda.append(base, hecha);
+  }
+  pintar();
+}
+
+function fmtApertura(d){
+  const f = apertura(d);
+  const local = f.toLocaleString("es", {weekday:"long", day:"numeric", month:"long", hour:"numeric", minute:"2-digit"});
+  return `Se abre el ${d} de diciembre a las 8:00 a.m. (Colombia) · en tu hora: ${local}`;
+}
+
+function crearNodos(){
+  for (let d=10; d<=25; d++){
+    const b = document.createElement("button");
+    b.className = "nodo" + (d===25 ? " estrella" : "");
+    b.style.left = POS[d][0] + "%";
+    b.style.top = (POS[d][1] / 118 * 100) + "%";
+    b.style.animationDelay = (0.05 * (d-10)) + "s";
+    b.dataset.dia = d;
+    b.addEventListener("click", () => abrir(d, b));
+    b.addEventListener("mouseenter", () => mostrarTip(d, b));
+    b.addEventListener("mouseleave", () => tip.classList.remove("ver"));
+    b.addEventListener("focus", () => mostrarTip(d, b));
+    b.addEventListener("blur", () => tip.classList.remove("ver"));
+    arbol.appendChild(b);
+  }
+}
+
+function mostrarTip(d, b){
+  const info = DIAS.find(x => x.d === d);
+  tip.innerHTML = abierto(d)
+    ? `<b>${d} dic</b> · ${info.titulo}`
+    : `<b>${d} dic</b> · se abre a las 8:00 a.m. (Colombia)`;
+  tip.style.left = b.style.left; tip.style.top = b.style.top;
+  tip.classList.add("ver");
+}
+
+function pintar(){
+  arbol.querySelectorAll(".nodo").forEach(b => {
+    const d = +b.dataset.dia, info = DIAS.find(x => x.d === d);
+    const esAbierto = abierto(d), esHecho = !!estado.hechos[d];
+    b.classList.toggle("bloqueado", !esAbierto);
+    b.classList.toggle("abierto", esAbierto && !esHecho);
+    b.classList.toggle("hecho", esHecho);
+    b.setAttribute("aria-label", `Día ${d}: ${esAbierto ? info.titulo : "bloqueado. " + fmtApertura(d)}${esHecho ? " (hecho)" : ""}`);
+    if (d === 25){
+      b.innerHTML = `<span class="ms">star</span><span class="num25">25</span>`;
+    } else {
+      b.innerHTML = `${d}` + (esHecho ? `<span class="check"><span class="ms">check</span></span>`
+                     : !esAbierto ? `<span class="candado"><span class="ms">lock</span></span>` : "");
+    }
+  });
+  guirnalda.querySelectorAll(".hecha").forEach(p => {
+    const d = +p.dataset.de;
+    p.classList.toggle("on", !!estado.hechos[d] && (!!estado.hechos[d+1] || d+1===25 && !!estado.hechos[24]));
+  });
+  progreso();
+}
+
+function progreso(){
+  const n = Object.keys(estado.hechos).filter(k => +k >= 10 && +k <= 24).length;
+  const pct = Math.round(n / 15 * 100);
+  document.getElementById("porcentaje").textContent = pct + "%";
+  document.getElementById("anilloValor").style.strokeDashoffset = 389.6 * (1 - pct/100);
+  const nombre = (estado.nombre || "").trim();
+  document.getElementById("panelTexto").textContent =
+    `${nombre ? nombre + ", llevas" : "Llevas"} ${n} de 15 luces encendidas.` + (n && n < 15 ? " Vas muy bien." : "");
+  document.getElementById("panelTitulo").innerHTML = n === 15
+    ? `tu producto está <span class="script">listo</span>`
+    : `tu producto está <span class="script">en camino</span>`;
+}
+
+/* =========================================================
+   CONTADOR
+   ========================================================= */
+function siguienteApertura(){
+  for (let d=10; d<=25; d++) if (ahora() < apertura(d)) return d;
+  return null;
+}
+function tic(){
+  const d = siguienteApertura();
+  const txt = document.getElementById("contadorTexto");
+  const reloj = document.getElementById("reloj");
+  if (!d){ txt.textContent = "Todas las luces están encendidas. ¡Feliz Navidad!"; reloj.style.display = "none"; return; }
+  txt.textContent = d === 10 ? "La primera luz se enciende el 10 de diciembre a las 8:00 a.m. (Colombia)"
+                             : `La luz del día ${d} se enciende en`;
+  let s = Math.max(0, Math.floor((apertura(d) - ahora()) / 1000));
+  const dd = Math.floor(s/86400); s %= 86400;
+  const hh = Math.floor(s/3600); s %= 3600;
+  const mm = Math.floor(s/60), ss = s % 60;
+  const p = n => String(n).padStart(2,"0");
+  cDias.textContent = p(dd); cHoras.textContent = p(hh); cMin.textContent = p(mm); cSeg.textContent = p(ss);
+  // si justo se abrió un día, repintar
+  if (dd===0 && hh===0 && mm===0 && ss===0) setTimeout(pintar, 1100);
+}
+
+/* =========================================================
+   REGALO DEL DÍA
+   ========================================================= */
+const velo = document.getElementById("velo");
+const contenido = document.getElementById("regaloContenido");
+let ultimoFoco = null, diaActual = null;
+
+function esc(t){ return String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function medioHTML(d, tipo){
+  const url = CONFIG.medios[d];
+  if (!url) return "";
+  const tit = tipo === "video" ? "Mira el video de Gloria" : "Escucha a Gloria";
+  const ico = tipo === "video" ? "smart_display" : "headphones";
+  let cuerpo;
+  if (/\.(mp3|m4a|wav|ogg)(\?|$)/i.test(url)) cuerpo = `<audio controls preload="none" src="${esc(url)}"></audio>`;
+  else if (/\.(mp4|webm|mov)(\?|$)/i.test(url)) cuerpo = `<video controls preload="metadata" playsinline src="${esc(url)}"></video>`;
+  else cuerpo = `<a class="btn btn-dorado" href="${esc(url)}" target="_blank" rel="noopener"><span class="ms">play_arrow</span> ${tipo==="video"?"Ver el video":"Escuchar el audio"}</a>`;
+  return `<div class="bloque media"><div class="bloque-tit"><span class="ms">${ico}</span>${tit}</div>${cuerpo}</div>`;
+}
+
+function campoHTML(c){
+  const v = estado.datos[c.id] || "";
+  const input = c.tipo === "date"
+    ? `<input type="date" id="f_${c.id}" data-campo="${c.id}" value="${esc(v)}">`
+    : c.filas === 1
+      ? `<input type="text" id="f_${c.id}" data-campo="${c.id}" placeholder="${esc(c.ph)}" value="${esc(v)}">`
+      : `<textarea id="f_${c.id}" data-campo="${c.id}" rows="${c.filas||3}" placeholder="${esc(c.ph)}">${esc(v)}</textarea>`;
+  return `<label class="campo" for="f_${c.id}">${c.label}</label>${input}`;
+}
+
+function quizHTML(){
+  const r = estado.datos.quiz || {};
+  return `<div class="si-no">` + PREGUNTAS.map((p,i) => `
+    <div class="pregunta"><span>${i+1}. ${p[0]}</span>
+      <span class="opc">
+        <button class="si" data-q="${i}" data-v="si" aria-pressed="${r[i]==="si"}">Sí</button>
+        <button class="no" data-q="${i}" data-v="no" aria-pressed="${r[i]==="no"}">No</button>
+      </span></div>`).join("") + `</div>
+    <div class="bloque resultado" id="resultadoQuiz"></div>`;
+}
+function resultadoQuiz(){
+  const r = estado.datos.quiz || {}, caja = document.getElementById("resultadoQuiz");
+  if (!caja) return;
+  const respondidas = Object.keys(r).length;
+  if (respondidas < 5){ caja.classList.remove("ver"); return; }
+  const i = [0,1,2,3,4].find(k => r[k] === "no");
+  caja.innerHTML = i === undefined
+    ? `<div class="bloque-tit"><span class="ms">celebration</span>¡Dijiste que sí a todo!</div><p>Empieza por el Paso 1 igualmente: lo que escribas ahí te va a servir para afinar lo que ya tienes.</p>`
+    : `<div class="bloque-tit"><span class="ms">explore</span>Tu punto de partida</div><p>Tu primer «no» fue en la pregunta ${i+1}. Tu foco está en el <strong>${PREGUNTAS[i][1].split(":")[0]}</strong>:${PREGUNTAS[i][1].slice(PREGUNTAS[i][1].indexOf(":")+1)}</p><p>Igual recorremos los 5 pasos en orden: cada uno se apoya en el anterior.</p>`;
+  caja.classList.add("ver");
+}
+
+function formatoHTML(){
+  const elegido = estado.datos.formato;
+  return `<div class="formatos">` + FORMATOS.map(f => `
+    <button class="formato" data-formato="${esc(f.id)}" aria-pressed="${elegido===f.id}">
+      <span class="ms">${f.ico}</span><b>${f.id}</b><small>Si… ${f.si.toLowerCase()}</small><small>Tiempo aprox.: ${f.t}</small>
+    </button>`).join("") + `</div>`;
+}
+
+
+function traductorHTML(){
+  return `<div class="bloque">
+    <div class="bloque-tit"><span class="ms">translate</span>Traductor de Expertise</div>
+    <div class="buscador"><span class="ms">search</span>
+      <input type="text" id="buscaOficio" placeholder="Busca tu profesión o lo que has vivido (ej. contadora, migré, mamá)" aria-label="Buscar profesión"></div>
+    <div class="filtros" role="group" aria-label="Filtrar por área">${Object.entries(CATEGORIAS).map(([k,v]) =>
+      `<button data-cat="${k}" aria-pressed="${k==="todos"}">${v}</button>`).join("")}</div>
+    <div class="oficios" id="oficios"></div>
+    <p class="sin-oficio" id="sinOficio" hidden>¿No está tu profesión? Usa la fórmula universal: lo que la gente siempre te pregunta, el error que más ves, cómo empezar desde cero y el problema que tú ya superaste. Cualquiera de esos se vuelve una guía, una plantilla o una sesión.</p>
+  </div>`;
+}
+function pintarOficios(){
+  const caja = document.getElementById("oficios"); if (!caja) return;
+  const q = (document.getElementById("buscaOficio").value || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+  const cat = (contenido.querySelector(".filtros [aria-pressed=true]") || {}).dataset?.cat || "todos";
+  const elegidas = estado.datos.ideas || [];
+  const lista = OFICIOS.filter(o => (cat==="todos" || o.c===cat) &&
+    (!q || o.t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").includes(q)));
+  caja.innerHTML = lista.map((o,i) => `
+    <div class="oficio${(lista.length===1 || q) && i===0 ? " abierta" : ""}">
+      <button aria-expanded="${(lista.length===1 || q) && i===0}"><span class="ms">${o.ico}</span>${o.t}<span class="ms flecha">expand_more</span></button>
+      <div class="ideas">${o.ideas.map(([idea,fmt]) => `
+        <button class="idea" data-idea="${esc(idea)}" aria-pressed="${elegidas.includes(idea)}">
+          <b>${idea}</b><small><span class="ms">category</span>${fmt}</small></button>`).join("")}</div>
+    </div>`).join("");
+  document.getElementById("sinOficio").hidden = lista.length > 0;
+  caja.querySelectorAll(".oficio>button").forEach(b => b.addEventListener("click", () => {
+    const o = b.parentElement; o.classList.toggle("abierta"); b.setAttribute("aria-expanded", o.classList.contains("abierta"));
+  }));
+  caja.querySelectorAll(".idea").forEach(b => b.addEventListener("click", () => {
+    let ideas = estado.datos.ideas || [];
+    const v = b.dataset.idea;
+    if (ideas.includes(v)) ideas = ideas.filter(x => x !== v);
+    else { ideas.push(v); if (ideas.length > 2) ideas.shift(); }
+    estado.datos.ideas = ideas; guardar();
+    caja.querySelectorAll(".idea").forEach(x => x.setAttribute("aria-pressed", ideas.includes(x.dataset.idea)));
+    avisar(ideas.length ? "Guardado para tu ficha: " + ideas.join(" · ") : "Ninguna idea elegida", "bookmark_added");
+  }));
+}
+
+const NIVELES = [
+  {id:"empezando", ico:"eco", t:"Estoy empezando", f:.8},
+  {id:"experiencia", ico:"workspace_premium", t:"Tengo experiencia", f:1},
+  {id:"referente", ico:"star", t:"Me buscan por esto", f:1.25}
+];
+function calculadoraHTML(){
+  const C = estado.datos.calc || {};
+  const num = (id, label, ph, extra="") => `<div><label class="campo" for="c_${id}">${label}</label>
+    <input type="text" inputmode="decimal" id="c_${id}" data-calc="${id}" placeholder="${ph}" value="${esc(C[id]||"")}" ${extra}></div>`;
+  return `<div class="bloque calc">
+    <div class="bloque-tit"><span class="ms">calculate</span>Calculadora de Precios</div>
+    ${num("comp","1. ¿Cuánto cobran productos parecidos? (promedio en " + esc(CONFIG.moneda) + ")","Ej. 27")}
+    <div class="fila2">
+      ${num("horas","2. ¿Cuántas horas te toma crearlo?","Ej. 10")}
+      ${num("ventas","3. ¿Cuántas ventas esperas el primer mes?","Ej. 10")}
+    </div>
+    <label class="campo">4. ¿En qué punto estás?</label>
+    <div class="niveles" role="group" aria-label="Tu nivel">${NIVELES.map(n =>
+      `<button data-nivel="${n.id}" aria-pressed="${(C.nivel||"experiencia")===n.id}"><span class="ms">${n.ico}</span>${n.t}</button>`).join("")}</div>
+    <div id="resultadoCalc"></div>
+  </div>`;
+}
+function redondeo(v){ if (v < 10) return Math.max(1, Math.round(v)); return Math.max(7, Math.round(v/5)*5 - (v >= 20 ? 3 : 1)); }
+function pintarCalc(){
+  const caja = document.getElementById("resultadoCalc"); if (!caja) return;
+  const C = estado.datos.calc || {};
+  const n = v => parseFloat(String(v||"").replace(",", ".")) || 0;
+  const comp = n(C.comp), horas = n(C.horas), ventas = n(C.ventas);
+  if (!comp){ caja.innerHTML = `<p class="lectura"><span class="ms">info</span>Escribe cuánto cobran productos parecidos y te muestro tus 3 precios. Si no sabes, busca 3 productos como el tuyo y saca el promedio.</p>`; return; }
+  const f = (NIVELES.find(x => x.id === (C.nivel||"experiencia")) || NIVELES[1]).f;
+  const p = [
+    {id:"entrada", t:"Entrada", v:redondeo(comp*f*.7), d:"Fácil de decidir para quien te conoce por primera vez"},
+    {id:"recomendado", t:"Recomendado", v:redondeo(comp*f), d:"Equilibrio entre tu valor y el mercado", reco:true},
+    {id:"premium", t:"Premium", v:redondeo(comp*f*1.4), d:"Cuando ya tengas testimonios"}
+  ];
+  const mon = esc(CONFIG.moneda), elegido = estado.datos.precioElegido;
+  let lectura = "";
+  if (ventas){
+    const ing = p[1].v * ventas;
+    lectura = `Con ${ventas} ventas al precio recomendado reunirías <strong>${ing.toLocaleString("es")} ${mon}</strong> el primer mes`;
+    if (horas) lectura += `, y cada hora que le dedicaste a crearlo te habría pagado unos <strong>${Math.round(ing/horas).toLocaleString("es")} ${mon}</strong>. Y lo creas una sola vez`;
+    lectura += ".";
+  }
+  caja.innerHTML = `<div class="precios">${p.map(x => `
+      <button class="precio${x.reco ? " reco" : ""}" data-precio="${x.v} ${mon} (${x.t.toLowerCase()})" aria-pressed="${elegido === `${x.v} ${mon} (${x.t.toLowerCase()})`}">
+        <small>${x.t}</small><b>${x.v} ${mon}</b><span>${x.d}</span></button>`).join("")}</div>
+    ${lectura ? `<p class="lectura"><span class="ms">insights</span><span>${lectura}</span></p>` : ""}
+    <p class="lectura"><span class="ms">favorite</span><span>Para tu primer producto, el de <strong>entrada</strong> suele ser la mejor puerta. Después lo subes.</span></p>`;
+  caja.querySelectorAll(".precio").forEach(b => b.addEventListener("click", () => {
+    estado.datos.precioElegido = b.dataset.precio; estado.datos.precio = b.dataset.precio; guardar();
+    caja.querySelectorAll(".precio").forEach(x => x.setAttribute("aria-pressed", x === b));
+    const campo = document.getElementById("f_precio"); if (campo) campo.value = b.dataset.precio;
+    avisar("Precio guardado para tu ficha: " + b.dataset.precio, "sell");
+  }));
+}
+
+function mensajeCompromiso(){
+  const D = estado.datos;
+  const fecha = D.fecha ? new Date(D.fecha + "T12:00:00").toLocaleDateString("es",{day:"numeric",month:"long"}) : "[fecha]";
+  return `¡Hola${D.cuento ? ", " + D.cuento : ""}! Te cuento algo: estoy creando mi primer producto digital. ` +
+    `Es para ${D.ayudoA || "[a quién ayudas]"} y mi promesa es: ${D.promesa || "[tu promesa]"}. ` +
+    `Lo voy a vender en ${D.donde || "[dónde]"} y el ${fecha} doy mi primer paso para publicarlo. ` +
+    `Te lo cuento para comprometerme. ¿Me animas?`;
+}
+
+function fichaHTML(){
+  const D = estado.datos;
+  const fila = (ico, t, v) => `<dt><span class="ms">${ico}</span>${t}</dt><dd class="${v ? "" : "vacio"}">${v ? esc(v) : "Aún no lo escribes. Vuelve a ese día cuando quieras."}</dd>`;
+  const frase = (D.ayudoA || D.quieren || D.noSaben) ? `Ayudo a ${D.ayudoA||"___"} que quieren ${D.quieren||"___"} pero no saben ${D.noSaben||"___"}.` : "";
+  const fecha = D.fecha ? new Date(D.fecha + "T12:00:00").toLocaleDateString("es",{day:"numeric",month:"long",year:"numeric"}) : "";
+  const nombre = (estado.nombre || "").trim();
+  const senal = CONFIG.senal48
+    ? `<div class="bloque accion"><div class="bloque-tit"><span class="ms">rocket_launch</span>¿Y ahora qué?</div>
+       <p>Ya tienes el plan. Si quieres crear tu producto acompañada, con una app que te guía paso a paso y conmigo en vivo, en enero abro el <strong>Workshop Señal 48</strong> con precio fundadora.</p>
+       <p style="margin-top:.9rem"><a class="btn btn-fucsia" href="${esc(CONFIG.senal48)}" target="_blank" rel="noopener"><span class="ms">bolt</span> Quiero mi lugar en Señal 48</a></p></div>` : "";
+  return `
+  <div class="ficha" id="fichaImprimible">
+    <h3>${nombre ? esc(nombre) + ", este es" : "este es"} <span class="script">tu primer producto</span></h3>
+    <dl>
+      ${fila("diamond","Mi tesoro", D.tesoro || D.natural)}
+      ${fila("lightbulb","Ideas que me encendieron", (D.ideas||[]).join("\n"))}
+      ${fila("person","Mi clienta ideal", D.clienta)}
+      ${fila("chat","Su problema, con sus palabras", D.problema)}
+      ${fila("favorite","A quién ayudo", frase)}
+      ${fila("auto_awesome","Mi gran promesa", D.promesa)}
+      ${fila("category","Mi formato", D.formato)}
+      ${fila("format_list_numbered","Las partes de mi producto", D.partes)}
+      ${fila("sell","Mi precio de entrada", D.precio)}
+      ${fila("storefront","Dónde lo vendo", D.donde)}
+      ${fila("event","Mi fecha para publicar", fecha)}
+    </dl>
+    <div class="firma-ficha">con cariño, Gloria</div>
+  </div>
+  <p style="text-align:center"><button class="btn btn-dorado" id="imprimir"><span class="ms">download</span> Descargar o imprimir mi ficha</button></p>
+  ${senal}`;
+}
+
+function navidadHTML(){
+  const r = CONFIG.receta;
+  if (!r.titulo) return "";
+  return `<div class="bloque"><div class="bloque-tit"><span class="ms">cake</span>Mi receta para tu mesa: ${esc(r.titulo)}</div>
+    <p><strong>Ingredientes</strong></p><p style="white-space:pre-wrap">${esc(r.ingredientes)}</p>
+    <p style="margin-top:.8rem"><strong>Preparación</strong></p><p style="white-space:pre-wrap">${esc(r.pasos)}</p></div>`;
+}
+
+function abrir(d, boton){
+  const info = DIAS.find(x => x.d === d);
+  if (!abierto(d)){
+    avisar(fmtApertura(d), "lock_clock");
+    boton.animate([{transform:"translate(-50%,-50%) rotate(0)"},{transform:"translate(-50%,-50%) rotate(-8deg)"},
+                   {transform:"translate(-50%,-50%) rotate(8deg)"},{transform:"translate(-50%,-50%) rotate(0)"}],{duration:380});
+    return;
+  }
+  ultimoFoco = boton; diaActual = d;
+  const fecha = new Date(Date.UTC(CONFIG.anio,11,d,17)).toLocaleDateString("es",{weekday:"long",day:"numeric",month:"long"});
+  let html = `
+    <div class="regalo-cab">
+      <span class="chip ${d>=22?"dorado":""}"><span class="ms">${d===25?"star":d===24?"redeem":"lightbulb"}</span>${info.paso}</span>
+      <div class="dia">${fecha}</div>
+      <h2 id="regaloTitulo">${info.titulo}</h2>
+    </div>
+    <div class="regalo-cuerpo">
+      ${info.medio ? medioHTML(d, info.medio) : ""}
+      ${info.intro || ""}`;
+  if (info.herramienta){
+    html += `<p><a class="btn btn-dorado" href="${esc(CONFIG[info.herramienta.url])}" target="_blank" rel="noopener"><span class="ms">${info.herramienta.ico}</span> ${info.herramienta.txt}</a></p>`;
+  }
+  if (info.tipo === "ficha") html += fichaHTML();
+  else if (info.tipo === "navidad") html += navidadHTML();
+  else {
+    html += `<div class="bloque accion"><div class="bloque-tit"><span class="ms">edit_note</span>Tu acción de hoy · 10 minutos</div><p>${info.accion}</p>`;
+    if (info.tipo === "quiz") html += quizHTML();
+    if (info.tipo === "formato") html += formatoHTML();
+    if (info.tipo === "traductor") html += traductorHTML();
+    if (info.tipo === "calculadora") html += calculadoraHTML();
+    (info.campos || []).forEach(c => html += campoHTML(c));
+    if (info.campos) html += `<div class="guardado" id="guardado"><span class="ms">cloud_done</span>Guardado en tu navegador</div>`;
+    html += `</div>`;
+    if (info.tipo === "compromiso"){
+      html += `<div class="bloque prompt"><div class="bloque-tit"><span class="ms">forum</span>Tu mensaje, listo para enviar</div>
+        <pre id="msjCompromiso">${esc(mensajeCompromiso())}</pre>
+        <button class="btn btn-linea copiar" data-copiar="msjCompromiso"><span class="ms">content_copy</span> Copiar mensaje</button></div>`;
+    }
+    if (info.prompt){
+      html += `<div class="bloque prompt"><div class="bloque-tit"><span class="ms">smart_toy</span>¿Quieres que la IA te acompañe? (opcional)</div>
+        <pre id="prompt${d}">${esc(info.prompt)}</pre>
+        <button class="btn btn-linea copiar" data-copiar="prompt${d}"><span class="ms">content_copy</span> Copiar prompt</button></div>`;
+    }
+  }
+  html += `<p class="frase">${info.frase}</p></div>`;
+  const hecho = !!estado.hechos[d];
+  html += `<div class="pie-regalo">
+      <span class="nota">${d===25 ? "Gracias por estar aquí." : "Si hoy no te da el tiempo, no pasa nada: esta luz te espera encendida."}</span>
+      <button class="btn ${hecho ? "btn-linea" : "btn-dorado"}" id="btnHecho">
+        <span class="ms">${hecho ? "check_circle" : "auto_awesome"}</span> ${hecho ? "Ya la encendiste" : d===24 ? "Encender mi última luz" : d===25 ? "Encender la estrella" : "Lo hice, enciende mi luz"}
+      </button></div>`;
+
+  contenido.innerHTML = html;
+  // reiniciar animaciones del envoltorio
+  const reg = document.getElementById("regalo");
+  reg.querySelectorAll(".lazo,.moño").forEach(el => { el.style.animation = "none"; el.offsetHeight; el.style.animation = ""; });
+  reg.scrollTop = 0;
+  velo.classList.add("ver"); velo.setAttribute("aria-hidden","false");
+  document.body.style.overflow = "hidden";
+  setTimeout(() => document.getElementById("cerrar").focus(), 50);
+  enlazarRegalo(d);
+}
+
+function enlazarRegalo(d){
+  let t;
+  contenido.querySelectorAll("[data-campo]").forEach(el => {
+    el.addEventListener("input", () => {
+      estado.datos[el.dataset.campo] = el.value; guardar();
+      const g = document.getElementById("guardado");
+      if (g){ g.classList.add("ver"); clearTimeout(t); t = setTimeout(() => g.classList.remove("ver"), 1500); }
+      const m = document.getElementById("msjCompromiso"); if (m) m.textContent = mensajeCompromiso();
+    });
+  });
+  contenido.querySelectorAll(".pregunta button").forEach(b => b.addEventListener("click", () => {
+    estado.datos.quiz = estado.datos.quiz || {};
+    estado.datos.quiz[b.dataset.q] = b.dataset.v; guardar();
+    b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    resultadoQuiz();
+  }));
+  resultadoQuiz();
+  contenido.querySelectorAll(".formato").forEach(b => b.addEventListener("click", () => {
+    estado.datos.formato = b.dataset.formato; guardar();
+    contenido.querySelectorAll(".formato").forEach(x => x.setAttribute("aria-pressed", x === b));
+    avisar("Formato elegido: " + b.dataset.formato, "category");
+  }));
+  contenido.querySelectorAll("[data-copiar]").forEach(b => b.addEventListener("click", async () => {
+    const txt = document.getElementById(b.dataset.copiar).textContent;
+    try { await navigator.clipboard.writeText(txt); avisar("Copiado. Pégalo donde quieras.", "content_copy"); }
+    catch(e){ avisar("Selecciona el texto y cópialo a mano.", "content_copy"); }
+  }));
+  const busca = document.getElementById("buscaOficio");
+  if (busca){
+    busca.addEventListener("input", pintarOficios);
+    contenido.querySelectorAll(".filtros button").forEach(b => b.addEventListener("click", () => {
+      contenido.querySelectorAll(".filtros button").forEach(x => x.setAttribute("aria-pressed", x === b)); pintarOficios();
+    }));
+    pintarOficios();
+  }
+  contenido.querySelectorAll("[data-calc]").forEach(el => el.addEventListener("input", () => {
+    estado.datos.calc = estado.datos.calc || {}; estado.datos.calc[el.dataset.calc] = el.value; guardar(); pintarCalc();
+  }));
+  contenido.querySelectorAll("[data-nivel]").forEach(b => b.addEventListener("click", () => {
+    estado.datos.calc = estado.datos.calc || {}; estado.datos.calc.nivel = b.dataset.nivel; guardar();
+    contenido.querySelectorAll("[data-nivel]").forEach(x => x.setAttribute("aria-pressed", x === b)); pintarCalc();
+  }));
+  pintarCalc();
+  const imp = document.getElementById("imprimir"); if (imp) imp.addEventListener("click", () => window.print());
+  document.getElementById("btnHecho").addEventListener("click", () => marcarHecho(d));
+}
+
+const ANIMOS = ["¡Una luz más! Vas muy bien.","Hecho es mejor que perfecto. ¡Bravo!","Tu idea ya tiene más forma.",
+  "Mira tu árbol: se está encendiendo.","Puedes hacerlo, y lo estás haciendo.","Cuenta conmigo. Mañana seguimos."];
+
+function marcarHecho(d){
+  const yaEstaba = !!estado.hechos[d];
+  estado.hechos[d] = estado.hechos[d] || new Date().toISOString(); guardar();
+  cerrar();
+  if (yaEstaba) return;
+  setTimeout(() => {
+    pintar();
+    const b = arbol.querySelector(`[data-dia="${d}"]`);
+    chispas(b);
+    const n = Object.keys(estado.hechos).filter(k => +k <= 24).length;
+    avisar(d===25 ? "¡Feliz Navidad! Tu estrella brilla." : n===15 ? "¡Encendiste las 15 luces! Tu producto está listo." : ANIMOS[n % ANIMOS.length], "auto_awesome");
+  }, 250);
+}
+
+function chispas(b){
+  if (!b || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const colores = ["#db972e","#f3c06b","#a61f51","#ffffff","#d23a72"];
+  for (let i=0;i<26;i++){
+    const s = document.createElement("span"); s.className = "chispa";
+    s.style.left = b.style.left; s.style.top = b.style.top;
+    s.style.background = colores[i % colores.length];
+    arbol.appendChild(s);
+    const ang = Math.random()*Math.PI*2, dist = 40 + Math.random()*70;
+    s.animate([{transform:"translate(-50%,-50%) scale(1)",opacity:1},
+               {transform:`translate(calc(-50% + ${Math.cos(ang)*dist}px), calc(-50% + ${Math.sin(ang)*dist}px)) scale(0)`,opacity:0}],
+              {duration:800 + Math.random()*500, easing:"cubic-bezier(.2,.8,.2,1)"}).onfinish = () => s.remove();
+  }
+}
+
+function cerrar(){
+  velo.classList.remove("ver"); velo.setAttribute("aria-hidden","true");
+  document.body.style.overflow = "";
+  if (ultimoFoco) ultimoFoco.focus({preventScroll:true});
+}
+document.getElementById("cerrar").addEventListener("click", cerrar);
+velo.addEventListener("click", e => { if (e.target === velo) cerrar(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && velo.classList.contains("ver")) cerrar(); });
+
+let avisoT;
+function avisar(txt, ico){
+  const a = document.getElementById("aviso");
+  a.querySelector(".ms").textContent = ico || "auto_awesome";
+  document.getElementById("avisoTexto").textContent = txt;
+  a.classList.add("ver"); clearTimeout(avisoT); avisoT = setTimeout(() => a.classList.remove("ver"), 3800);
+}
+
+/* =========================================================
+   LUCES DE FONDO (bokeh en colores de marca)
+   ========================================================= */
+(function luces(){
+  const c = document.getElementById("luces"), x = c.getContext("2d");
+  const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const col = ["219,151,46","243,192,107","166,31,81","255,255,255","10,107,150"];
+  let W, H, P = [];
+  function tam(){
+    W = c.width = innerWidth * devicePixelRatio; H = c.height = innerHeight * devicePixelRatio;
+    c.style.width = innerWidth + "px"; c.style.height = innerHeight + "px";
+    const n = Math.min(90, Math.round(innerWidth / 14));
+    P = Array.from({length:n}, () => ({
+      x:Math.random()*W, y:Math.random()*H, r:(Math.random()*2.2+.4)*devicePixelRatio,
+      v:(Math.random()*.25+.05)*devicePixelRatio, f:Math.random()*Math.PI*2, c:col[Math.floor(Math.random()*col.length)],
+      g:Math.random() < .12
+    }));
+  }
+  function cuadro(){
+    x.clearRect(0,0,W,H);
+    for (const p of P){
+      p.f += .02; p.y -= p.v; if (p.y < -10) { p.y = H + 10; p.x = Math.random()*W; }
+      const a = .35 + Math.sin(p.f)*.3;
+      if (p.g){
+        const r = p.r*7, gr = x.createRadialGradient(p.x,p.y,0,p.x,p.y,r);
+        gr.addColorStop(0,`rgba(${p.c},${a*.5})`); gr.addColorStop(1,`rgba(${p.c},0)`);
+        x.fillStyle = gr; x.beginPath(); x.arc(p.x,p.y,r,0,Math.PI*2); x.fill();
+      }
+      x.fillStyle = `rgba(${p.c},${a})`; x.beginPath(); x.arc(p.x,p.y,p.r,0,Math.PI*2); x.fill();
+    }
+    if (!reducido) requestAnimationFrame(cuadro);
+  }
+  tam(); addEventListener("resize", tam); cuadro();
+})();
+
+/* =========================================================
+   ARRANQUE
+   ========================================================= */
+const btnAviso = document.getElementById("btnAviso");
+if (CONFIG.formularioGHL) btnAviso.href = CONFIG.formularioGHL; else btnAviso.style.display = "none";
+
+const inputNombre = document.getElementById("nombre");
+inputNombre.value = estado.nombre || "";
+inputNombre.addEventListener("input", () => { estado.nombre = inputNombre.value; guardar(); progreso(); });
+
+const cDias = document.getElementById("cDias"), cHoras = document.getElementById("cHoras"),
+      cMin = document.getElementById("cMin"), cSeg = document.getElementById("cSeg");
+
+crearNodos();
+dibujarRed();
+tic(); setInterval(tic, 1000);
+setInterval(pintar, 60000);
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("visible"); io.unobserve(e.target); } }), {threshold:.15});
+document.querySelectorAll(".revelar").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
