@@ -600,7 +600,7 @@ const CONFIG = {
   moneda: "USD",
   // Audios y videos: pega la URL directa del .mp3 / .mp4 (o un enlace de Drive/YouTube)
   medios: {
-    10: "", 11: "", 12: "", 22: "", 23: "", 24: "", 25: ""
+    10: "media/dia10.mp4", 11: "", 12: "", 22: "", 23: "", 24: "", 25: ""
   },
   // Receta del día 25 (opcional). Déjala vacía para ocultarla.
   receta: { titulo: "", ingredientes: "", pasos: "" }
@@ -1015,6 +1015,8 @@ function esc(t){ return String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","
 function medioHTML(d, tipo){
   const url = CONFIG.medios[d];
   if (!url) return "";
+  if (/\.(mp4|webm|mov)(\?|$)/i.test(url)) tipo = "video";
+  else if (/\.(mp3|m4a|wav|ogg)(\?|$)/i.test(url)) tipo = "audio";
   const tit = tipo === "video" ? "Mira el video de Gloria" : "Escucha a Gloria";
   const ico = tipo === "video" ? "smart_display" : "headphones";
   let cuerpo;
