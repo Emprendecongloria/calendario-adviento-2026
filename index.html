@@ -341,6 +341,39 @@ input[type=date]{color-scheme:dark}
 .lectura{margin-top:.9rem;font-size:.86rem;color:#dfe1e8;display:flex;gap:.5rem;align-items:flex-start}
 .lectura .ms{color:var(--dorado-luz);flex:none}
 
+/* Gran final del día 25 */
+.final{position:fixed;inset:0;z-index:70;display:none;place-items:center;overflow:hidden;
+  background:radial-gradient(circle at 50% 45%,#2a1d0a 0,#0b0906 45%,#050505 80%);backdrop-filter:blur(8px)}
+.final.ver{display:grid;animation:aparece .5s forwards}
+.final canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rayos{position:absolute;left:calc(50% - 80vmax);top:calc(45% - 80vmax);width:160vmax;height:160vmax;scale:0;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(243,192,107,.22) 0 6deg,transparent 6deg 18deg);
+  -webkit-mask:radial-gradient(circle,#000 0,transparent 55%);mask:radial-gradient(circle,#000 0,transparent 55%);opacity:0}
+.final.ver .rayos{animation:rayos 2.6s .2s cubic-bezier(.2,.8,.2,1) forwards,giraRayos 30s linear infinite}
+@keyframes rayos{to{scale:1;opacity:1}}
+@keyframes giraRayos{to{rotate:360deg}}
+.estrella-grande{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%) scale(.2);color:var(--dorado-luz);
+  font-size:9rem;line-height:1;filter:drop-shadow(0 0 20px rgba(243,192,107,.9));opacity:0}
+.estrella-grande .ms{font-size:1em}
+.final.ver .estrella-grande{animation:creceEstrella 2.2s cubic-bezier(.3,.7,.2,1) forwards}
+@keyframes creceEstrella{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-40deg)}
+  15%{opacity:1}
+  70%{opacity:1;color:#ffe3a8;transform:translate(-50%,-50%) scale(1.9) rotate(20deg);filter:drop-shadow(0 0 40px #f3c06b) drop-shadow(0 0 90px rgba(219,151,46,.9))}
+  82%{opacity:1;transform:translate(-50%,-50%) scale(1.6) rotate(10deg);filter:drop-shadow(0 0 60px #fff) drop-shadow(0 0 120px #f3c06b)}
+  100%{transform:translate(-50%,-50%) scale(5) rotate(0);opacity:0;filter:drop-shadow(0 0 120px #fff)}}
+.destello{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#fff,rgba(243,192,107,.6) 30%,transparent 65%);opacity:0;pointer-events:none}
+.final.ver .destello{animation:destello 1.2s 1.85s ease-out forwards}
+@keyframes destello{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
+.final-texto{position:relative;z-index:2;text-align:center;padding:1.5rem;opacity:0;transform:translateY(20px)}
+.final.ver .final-texto{animation:textoFinal 1s 2.3s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes textoFinal{to{opacity:1;transform:none}}
+.final-texto h2{font-size:clamp(3rem,10vw,6.5rem);text-shadow:0 8px 40px rgba(0,0,0,.6)}
+.final-texto h2 .script{display:block;font-size:1.15em;line-height:1.1;margin-top:-.12em;top:0}
+.final-texto p{color:#f1e6d0;max-width:520px;margin:2.6rem auto 1.8rem;font-size:1.05rem}
+.nodo.estrella.radiante .ms{animation:gira 8s linear infinite,brilla 2.4s ease-in-out infinite}
+@keyframes brilla{50%{filter:drop-shadow(0 0 30px #f3c06b) drop-shadow(0 0 60px rgba(219,151,46,.8))}}
+
 /* Ficha final */
 .ficha{background:#fff;color:#1b1c22;border-radius:22px;padding:2rem;position:relative;overflow:hidden}
 .ficha::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;background:linear-gradient(90deg,var(--fucsia),var(--dorado),var(--azul))}
@@ -537,6 +570,18 @@ input[type=date]{color-scheme:dark}
   </div>
 </div>
 
+<div class="final" id="final" role="dialog" aria-modal="true" aria-labelledby="finalTitulo" aria-hidden="true">
+  <div class="rayos" aria-hidden="true"></div>
+  <div class="estrella-grande" aria-hidden="true"><span class="ms">star</span></div>
+  <div class="destello" aria-hidden="true"></div>
+  <canvas id="confeti" aria-hidden="true"></canvas>
+  <div class="final-texto">
+    <h2 id="finalTitulo">feliz <span class="script">Navidad</span></h2>
+    <p id="finalMensaje">Encendiste tu estrella. Gracias por regalarte estos días: no estás sola, y no llegaste tarde.</p>
+    <button class="btn btn-dorado" id="cerrarFinal"><span class="ms">park</span> Ver mi árbol encendido</button>
+  </div>
+</div>
+
 <div class="aviso" id="aviso" role="status" aria-live="polite"><span class="ms">auto_awesome</span><span id="avisoTexto"></span></div>
 
 <script>
@@ -549,8 +594,8 @@ const CONFIG = {
   horaApertura_UTC: 13,
   // Formulario de GHL para recibir el aviso diario
   formularioGHL: "",
-  // Página de Señal 48 / lista de espera
-  senal48: "",
+  // Formulario de GHL de la lista de espera de Señal 48 (día 24)
+  listaEspera: "",
   // Moneda que se muestra en la Calculadora de Precios
   moneda: "USD",
   // Audios y videos: pega la URL directa del .mp3 / .mp4 (o un enlace de Drive/YouTube)
@@ -907,6 +952,7 @@ function pintar(){
     b.classList.toggle("hecho", esHecho);
     b.setAttribute("aria-label", `Día ${d}: ${esAbierto ? info.titulo : "bloqueado. " + fmtApertura(d)}${esHecho ? " (hecho)" : ""}`);
     if (d === 25){
+      b.classList.toggle("radiante", esHecho);
       b.innerHTML = `<span class="ms">star</span><span class="num25">25</span>`;
     } else {
       b.innerHTML = `${d}` + (esHecho ? `<span class="check"><span class="ms">check</span></span>`
@@ -1130,10 +1176,10 @@ function fichaHTML(){
   const frase = (D.ayudoA || D.quieren || D.noSaben) ? `Ayudo a ${D.ayudoA||"___"} que quieren ${D.quieren||"___"} pero no saben ${D.noSaben||"___"}.` : "";
   const fecha = D.fecha ? new Date(D.fecha + "T12:00:00").toLocaleDateString("es",{day:"numeric",month:"long",year:"numeric"}) : "";
   const nombre = (estado.nombre || "").trim();
-  const senal = CONFIG.senal48
-    ? `<div class="bloque accion"><div class="bloque-tit"><span class="ms">rocket_launch</span>¿Y ahora qué?</div>
-       <p>Ya tienes el plan. Si quieres crear tu producto acompañada, con una app que te guía paso a paso y conmigo en vivo, en enero abro el <strong>Workshop Señal 48</strong> con precio fundadora.</p>
-       <p style="margin-top:.9rem"><a class="btn btn-fucsia" href="${esc(CONFIG.senal48)}" target="_blank" rel="noopener"><span class="ms">bolt</span> Quiero mi lugar en Señal 48</a></p></div>` : "";
+  const senal = `<div class="bloque accion"><div class="bloque-tit"><span class="ms">rocket_launch</span>¿Y ahora qué?</div>
+       <p>Ya tienes el plan. Si quieres crear tu producto acompañada, el <strong>1 de febrero</strong> empieza en vivo el <strong>Workshop Señal 48</strong>: conmigo y con una app que te guía paso a paso hasta terminarlo, sin ahogarte en información.</p>
+       <p>Las inscripciones abren el <strong>18 de enero</strong>. Si te apuntas a la lista de espera, eres de las primeras en enterarte y entras con <strong>precio de fundadora</strong>. Sin compromiso.</p>
+       ${CONFIG.listaEspera ? `<p style="margin-top:.9rem"><a class="btn btn-fucsia" href="${esc(CONFIG.listaEspera)}" target="_blank" rel="noopener"><span class="ms">notifications_active</span> Quiero estar en la lista de espera</a></p>` : ""}</div>`;
   return `
   <div class="ficha" id="fichaImprimible">
     <h3>${nombre ? esc(nombre) + ", este es" : "este es"} <span class="script">tu primer producto</span></h3>
@@ -1213,7 +1259,7 @@ function abrir(d, boton){
   html += `<div class="pie-regalo">
       <span class="nota">${d===25 ? "Gracias por estar aquí." : "Si hoy no te da el tiempo, no pasa nada: esta luz te espera encendida."}</span>
       <button class="btn ${hecho ? "btn-linea" : "btn-dorado"}" id="btnHecho">
-        <span class="ms">${hecho ? "check_circle" : "auto_awesome"}</span> ${hecho ? "Ya la encendiste" : d===24 ? "Encender mi última luz" : d===25 ? "Encender la estrella" : "Lo hice, enciende mi luz"}
+        <span class="ms">${hecho ? (d===25 ? "replay" : "check_circle") : "auto_awesome"}</span> ${hecho ? (d===25 ? "Ver otra vez la sorpresa" : "Ya la encendiste") : d===24 ? "Encender mi última luz" : d===25 ? "Encender la estrella" : "Lo hice, enciende mi luz"}
       </button></div>`;
 
   contenido.innerHTML = html;
@@ -1281,6 +1327,7 @@ function marcarHecho(d){
   const yaEstaba = !!estado.hechos[d];
   estado.hechos[d] = estado.hechos[d] || new Date().toISOString(); guardar();
   cerrar();
+  if (d === 25){ setTimeout(() => { pintar(); granFinal(); }, 200); return; }
   if (yaEstaba) return;
   setTimeout(() => {
     pintar();
@@ -1305,6 +1352,68 @@ function chispas(b){
               {duration:800 + Math.random()*500, easing:"cubic-bezier(.2,.8,.2,1)"}).onfinish = () => s.remove();
   }
 }
+
+/* ---------- Gran final: la estrella crece, brilla y explota en confeti dorado ---------- */
+const final = document.getElementById("final");
+let confetiActivo = false;
+function granFinal(){
+  const n = (estado.nombre || "").trim();
+  document.getElementById("finalMensaje").textContent =
+    (n ? n + ", encendiste" : "Encendiste") + " tu estrella. Gracias por regalarte estos días: no estás sola, y no llegaste tarde.";
+  // reiniciar animaciones si se vuelve a ver
+  final.querySelectorAll(".rayos,.estrella-grande,.destello,.final-texto").forEach(el => { el.style.animation = "none"; el.offsetHeight; el.style.animation = ""; });
+  final.classList.add("ver"); final.setAttribute("aria-hidden","false");
+  document.body.style.overflow = "hidden";
+  setTimeout(() => document.getElementById("cerrarFinal").focus({preventScroll:true}), 2400);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  setTimeout(() => confeti(), 1900);
+  setTimeout(() => confeti(true), 2700);
+}
+function confeti(lados){
+  const c = document.getElementById("confeti"), x = c.getContext("2d"), dpr = devicePixelRatio || 1;
+  c.width = innerWidth * dpr; c.height = innerHeight * dpr;
+  const colores = ["#db972e","#f3c06b","#ffe3a8","#b87a1c","#db972e","#f3c06b","#ffffff","#a61f51"];
+  const piezas = [];
+  const total = Math.min(320, Math.round(innerWidth / 3.5));
+  for (let i=0;i<total;i++){
+    const desdeLado = lados ? (i % 2 ? 1 : -1) : 0;
+    const ox = lados ? (desdeLado < 0 ? 0 : c.width) : c.width/2;
+    const oy = lados ? c.height*.75 : c.height*.45;
+    const ang = lados ? (desdeLado < 0 ? -Math.PI/3 : -2*Math.PI/3) + (Math.random()-.5)*.8 : Math.random()*Math.PI*2;
+    const vel = (lados ? 14 + Math.random()*10 : 6 + Math.random()*14) * dpr;
+    piezas.push({x:ox, y:oy, vx:Math.cos(ang)*vel, vy:Math.sin(ang)*vel - (lados?0:4*dpr),
+      w:(5+Math.random()*7)*dpr, h:(8+Math.random()*10)*dpr, r:Math.random()*6, vr:(Math.random()-.5)*.35,
+      col:colores[i % colores.length], forma:Math.random() < .25 ? "c" : "r", fase:Math.random()*6});
+  }
+  confetiActivo = true;
+  const inicio = performance.now();
+  (function cuadro(t){
+    if (!confetiActivo) return;
+    if (!lados) x.clearRect(0,0,c.width,c.height);
+    const viva = t - inicio < 7000;
+    for (const p of piezas){
+      p.vy += .32*dpr; p.vx *= .985; p.vy *= .985; p.fase += .1;
+      p.x += p.vx + Math.sin(p.fase)*.8*dpr; p.y += p.vy; p.r += p.vr;
+      x.save(); x.translate(p.x,p.y); x.rotate(p.r); x.fillStyle = p.col;
+      x.globalAlpha = viva ? 1 : Math.max(0, 1 - (t-inicio-7000)/1200);
+      if (p.forma === "c"){ x.beginPath(); x.arc(0,0,p.w*.45,0,Math.PI*2); x.fill(); }
+      else { x.scale(1, Math.cos(p.fase)); x.fillRect(-p.w/2,-p.h/2,p.w,p.h); }
+      x.restore();
+    }
+    if (t - inicio < 8200) requestAnimationFrame(cuadro);
+  })(inicio);
+}
+function cerrarFinal(){
+  confetiActivo = false;
+  const c = document.getElementById("confeti"); c.getContext("2d").clearRect(0,0,c.width,c.height);
+  final.classList.remove("ver"); final.setAttribute("aria-hidden","true");
+  document.body.style.overflow = "";
+  document.getElementById("arbol").scrollIntoView({behavior:"smooth"});
+  const est = arbol.querySelector('[data-dia="25"]');
+  setTimeout(() => { chispas(est); est.focus({preventScroll:true}); }, 700);
+}
+document.getElementById("cerrarFinal").addEventListener("click", cerrarFinal);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && final.classList.contains("ver")) cerrarFinal(); });
 
 function cerrar(){
   velo.classList.remove("ver"); velo.setAttribute("aria-hidden","true");
