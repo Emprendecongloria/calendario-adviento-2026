@@ -123,12 +123,17 @@ h1 .script{
 .punto p{color:var(--gris);font-size:14px;margin-top:4px}
 
 footer{position:relative;z-index:1;text-align:center;padding:10px 0 48px;color:#8d8d98;font-size:13px}
-footer .lema{font-family:var(--script);font-size:30px;color:var(--dorado);display:block;margin-bottom:6px;line-height:1}
+footer .lema{font-family:var(--script);font-size:30px;color:var(--dorado);display:block;margin-bottom:14px;line-height:1.2;padding:0 16px}
 
 @media (max-width:860px){
   .rejilla{grid-template-columns:1fr}
   .form-col{order:1;position:static}
   .arbol-col{order:2}
+}
+@media (max-width:520px){
+  h1 .script{font-size:1.12em;line-height:1;margin-top:.08em}
+  .sub{margin-top:28px}
+  footer .lema{font-size:24px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
