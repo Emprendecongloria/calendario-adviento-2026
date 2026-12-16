@@ -267,6 +267,13 @@ footer .lema .script{font-size:1.8em}
 .frase{font-family:var(--f-titulo);font-size:1.35rem;line-height:1.3;text-align:center;padding:.6rem 1rem;color:#fff}
 .frase::before,.frase::after{content:"—";color:var(--dorado);margin:0 .4rem}
 .media audio,.media video{width:100%;border-radius:14px;margin-top:.3rem}
+.receta-tit{font-family:var(--f-titulo);font-weight:700;font-size:1.45rem;line-height:1.15;color:#fff;margin:.2rem 0 .3rem}
+.receta-rinde{display:inline-flex;align-items:center;gap:.4rem;font-size:.85rem;color:var(--dorado);margin-bottom:.4rem}
+.receta-rinde .ms{font-size:1.1rem}
+.receta-sub{display:flex;align-items:center;gap:.45rem;font-weight:600;margin-top:.9rem}
+.receta-sub .ms{color:var(--dorado);font-size:1.2rem}
+.receta-lista{margin:.4rem 0 0 1.3rem;display:grid;gap:.3rem}
+.receta-lista li::marker{color:var(--dorado);font-weight:600}
 .media video{max-height:60vh;background:#000}
 label.campo{display:block;font-size:.88rem;font-weight:500;margin:.9rem 0 .35rem;color:#fff}
 textarea,input[type=text],input[type=date]{width:100%;font:inherit;font-size:.95rem;color:#fff;background:rgba(0,0,0,.35);
@@ -603,7 +610,28 @@ const CONFIG = {
     10: "media/dia10.mp4", 11: "media/dia11.mp4", 12: "media/dia12.mp4", 22: "media/dia22.mp4", 23: "media/dia23.mp4", 24: "media/dia24.mp4", 25: ""
   },
   // Receta del día 25 (opcional). Déjala vacía para ocultarla.
-  receta: { titulo: "", ingredientes: "", pasos: "" }
+  receta: {
+    titulo: "Ponqué de calabaza con pumpkin spice",
+    rinde: "10 porciones",
+    ingredientes: [
+      "3 huevos",
+      "¼ taza de leche",
+      "¼ taza de aceite de coco o vegetal",
+      "1 cda de esencia de vainilla",
+      "½ taza de puré de calabaza sin azúcar",
+      "2 tazas de harina de avena",
+      "¼ taza de monkfruit, estevia o mascabado",
+      "1 cdita de polvo para hornear",
+      "1 cdita de canela en polvo u especias otoñales",
+      "1 pizca de sal"
+    ],
+    pasos: [
+      "Mezcla primero los ingredientes líquidos.",
+      "Incorpora los secos sin sobrebatir.",
+      "Lleva la mezcla a un molde.",
+      "Hornea de 30 a 35 minutos a 180 °C."
+    ]
+  }
 };
 
 /* =========================================================
@@ -1206,10 +1234,15 @@ function fichaHTML(){
 
 function navidadHTML(){
   const r = CONFIG.receta;
-  if (!r.titulo) return "";
-  return `<div class="bloque"><div class="bloque-tit"><span class="ms">cake</span>Mi receta para tu mesa: ${esc(r.titulo)}</div>
-    <p><strong>Ingredientes</strong></p><p style="white-space:pre-wrap">${esc(r.ingredientes)}</p>
-    <p style="margin-top:.8rem"><strong>Preparación</strong></p><p style="white-space:pre-wrap">${esc(r.pasos)}</p></div>`;
+  if (!r || !r.titulo) return "";
+  const lista = (v, tag) => Array.isArray(v)
+    ? `<${tag} class="receta-lista">${v.map(x => `<li>${esc(x)}</li>`).join("")}</${tag}>`
+    : `<p style="white-space:pre-wrap">${esc(v || "")}</p>`;
+  return `<div class="bloque receta"><div class="bloque-tit"><span class="ms">cake</span>Mi receta para tu mesa</div>
+    <h4 class="receta-tit">${esc(r.titulo)}</h4>
+    ${r.rinde ? `<p class="receta-rinde"><span class="ms">restaurant</span>Rinde ${esc(r.rinde)}</p>` : ""}
+    <p class="receta-sub"><span class="ms">grocery</span>Ingredientes</p>${lista(r.ingredientes, "ul")}
+    <p class="receta-sub"><span class="ms">skillet</span>Preparación</p>${lista(r.pasos, "ol")}</div>`;
 }
 
 function abrir(d, boton){
