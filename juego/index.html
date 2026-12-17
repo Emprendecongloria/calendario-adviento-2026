@@ -450,6 +450,10 @@ input[type=date]{color-scheme:dark}
 .registro-juego iframe{display:block;width:100%;min-height:420px;border:0;border-radius:12px}
 .titulo-seccion p{margin-top:1.3rem}
 .registro-juego .ya{display:block;margin:1rem auto 0;background:none;border:0;color:var(--gris-txt);text-decoration:underline;font:inherit;font-size:.85rem;cursor:pointer}
+.nodo{transition:opacity .7s ease, transform .3s ease;width:clamp(36px,9.2vw,58px)}
+.nodo.oculto{opacity:0!important;pointer-events:none;transform:translate(-50%,-50%) scale(.2)!important}
+.pista{margin-top:.8rem;font-size:.8rem;color:var(--gris-txt);display:flex;gap:.4rem;align-items:flex-start;text-align:left}
+.pista .ms{color:var(--dorado-luz);font-size:1rem;margin-top:.1rem}
 </style>
 </head>
 <body>
@@ -484,7 +488,7 @@ input[type=date]{color-scheme:dark}
     <div class="contenedor">
       <div class="titulo-seccion revelar">
         <h2>tu <span class="script">constelación</span></h2>
-        <p>Cada estrella es un paso pequeño. Cuando terminas su acción, se vuelve dorada, se une con la siguiente y la enciende. Así, poco a poco, tus ideas dibujan algo que antes no veías: tu primer producto.</p>
+        <p>Tu constelación tiene una forma secreta. Cada estrella aparece cuando llegas a ella y, al encenderla, se une con la anterior. Nadie la ve completa al empezar: se revela a fuerza de constancia, un paso a la vez.</p>
       </div>
 
       <div class="arbol-zona">
@@ -512,11 +516,12 @@ input[type=date]{color-scheme:dark}
           <h3 id="panelTitulo">tu producto está <span class="script">en camino</span></h3>
           <p id="panelTexto">Llevas 0 de 15 estrellas encendidas.</p>
           <div class="leyenda">
-            <span><i class="l-b"></i> Apagada: se enciende al completar la anterior</span>
+            <span><i class="l-b"></i> Oculta: aparece cuando llegas a ella</span>
             <span><i class="l-a"></i> Lista: tu acción te espera</span>
             <span><i class="l-h"></i> Encendida: ya es parte de tu ficha</span>
           </div>
           <div class="insignias" id="insignias" aria-label="Tus insignias"></div>
+          <p class="pista" id="pista"></p>
           <div class="saludo-nombre">
             <input type="text" id="nombre" placeholder="¿Cómo te llamas?" aria-label="Tu nombre" maxlength="40">
           </div>
@@ -598,9 +603,9 @@ input[type=date]{color-scheme:dark}
   <div class="destello" aria-hidden="true"></div>
   <canvas id="confeti" aria-hidden="true"></canvas>
   <div class="final-texto">
-    <h2 id="finalTitulo">tu constelación <span class="script">brilla</span></h2>
+    <h2 id="finalTitulo">eres tu propia <span class="script">estrella</span></h2>
     <p id="finalMensaje">Encendiste tus 15 estrellas. No estás sola, y no llegaste tarde.</p>
-    <button class="btn btn-dorado" id="cerrarFinal"><span class="ms">auto_awesome</span> Ver mi constelación encendida</button>
+    <button class="btn btn-dorado" id="cerrarFinal"><span class="ms">auto_awesome</span> Ver la forma de mi constelación</button>
   </div>
 </div>
 
@@ -863,12 +868,19 @@ const FORMATOS = [
 ];
 
 /* Posiciones de la constelación (x, y en un lienzo de 100 x 118). 10 = estrella 1 … 24 = estrella 15; 25 = estrella polar */
-const POS = {
-  10:[12,106],11:[29,98],12:[18,82],13:[36,74],14:[55,84],
-  15:[74,76],16:[87,60],17:[70,48],18:[51,56],19:[32,50],
-  20:[16,38],21:[30,24],22:[48,32],23:[64,22],24:[82,30],
-  25:[86,7]
-};
+const POS = (() => {
+  const cx = 50, cy = 63, R = 46, r = R * 0.382, P = {};
+  const pt = (rad, ang) => [+(cx + rad*Math.cos(ang*Math.PI/180)).toFixed(2), +(cy + rad*Math.sin(ang*Math.PI/180)).toFixed(2)];
+  let d = 10;
+  for (let k=0; k<5; k++){
+    const a = -90 + 72*k, punta = pt(R, a), interior = pt(r, a + 36);
+    P[d++] = punta;
+    P[d++] = [+((punta[0]+interior[0])/2).toFixed(2), +((punta[1]+interior[1])/2).toFixed(2)];
+    P[d++] = interior;
+  }
+  P[25] = [cx, cy];
+  return P;
+})();
 const NIVELES_JUEGO = [
   {nombre:"Primer paso", ico:"explore", dias:[10]},
   {nombre:"Tu tesoro", ico:"diamond", dias:[11,12,13]},
@@ -932,20 +944,12 @@ function linea(a,b){
   red.appendChild(l);
 }
 function dibujarRed(){
-  // líneas tenues entre estrellas cercanas: el cielo de fondo
-  const ids = Object.keys(POS).map(Number);
-  ids.forEach(a => ids.forEach(b => {
-    if (a < b && Math.abs(b-a) > 1 && Math.hypot(POS[a][0]-POS[b][0], (POS[a][1]-POS[b][1])) < 22) linea(a,b);
-  }));
-  // el trazo de la constelación, estrella por estrella
-  for (let d=10; d<25; d++){
-    const [x1,y1] = POS[d], [x2,y2] = POS[d+1];
-    const dpath = `M${x1} ${y1} L${x2} ${y2}`;
-    const base = document.createElementNS(SVGNS,"path");
-    base.setAttribute("d",dpath); base.setAttribute("class","base");
+  for (let d=10; d<=24; d++){
+    const sig = d === 24 ? 10 : d+1;
+    const [x1,y1] = POS[d], [x2,y2] = POS[sig];
     const hecha = document.createElementNS(SVGNS,"path");
-    hecha.setAttribute("d",dpath); hecha.setAttribute("class","hecha"); hecha.dataset.de = d;
-    guirnalda.append(base, hecha);
+    hecha.setAttribute("d",`M${x1} ${y1} L${x2} ${y2}`); hecha.setAttribute("class","hecha"); hecha.dataset.de = d;
+    guirnalda.append(hecha);
   }
   pintar();
 }
@@ -987,6 +991,9 @@ function pintar(){
     b.classList.toggle("bloqueado", !esAbierto);
     b.classList.toggle("abierto", esAbierto && !esHecho);
     b.classList.toggle("hecho", esHecho);
+    const oculto = d === 25 ? !(esHecho || todasHechas() || vistaTodo) : !esAbierto && !esHecho;
+    b.classList.toggle("oculto", oculto);
+    b.tabIndex = oculto ? -1 : 0;
     b.setAttribute("aria-label", `${d===25 ? "Estrella polar" : "Estrella " + num(d)}: ${esAbierto ? info.titulo : "apagada. " + fmtApertura(d)}${esHecho ? " (encendida)" : ""}`);
     if (d === 25){
       b.classList.toggle("radiante", esHecho);
@@ -998,7 +1005,7 @@ function pintar(){
   });
   guirnalda.querySelectorAll(".hecha").forEach(p => {
     const d = +p.dataset.de;
-    p.classList.toggle("on", !!estado.hechos[d] && (!!estado.hechos[d+1] || d+1===25 && todasHechas()));
+    p.classList.toggle("on", d === 24 ? todasHechas() : !!estado.hechos[d] && !!estado.hechos[d+1]);
   });
   progreso();
 }
@@ -1016,6 +1023,10 @@ function progreso(){
     return `<div class="insignia ${g ? "ganada" : ""}" title="${nv.nombre}"><i><span class="ms">${nv.ico}</span></i>${nv.nombre}</div>`;
   }).join("");
   const sig = [...Array(15)].map((_,i) => 10+i).find(d => !estado.hechos[d]);
+  const pista = document.getElementById("pista");
+  if (pista) pista.innerHTML = n === 15 ? `<span class="ms">star</span><span>Lo lograste: tu constancia dibujó una estrella. Así se ve el éxito, paso a paso.</span>`
+    : n >= 8 ? `<span class="ms">visibility</span><span>¿Ya adivinas la forma? Te faltan ${15-n} estrellas para verla completa.</span>`
+    : `<span class="ms">visibility_off</span><span>Tu constelación tiene una forma secreta. Se revela estrella a estrella.</span>`;
   const t = document.getElementById("btnEmpezarTxt");
   if (t) t.textContent = n === 0 ? "Empezar con mi diagnóstico" : sig ? `Seguir con la estrella ${num(sig)}` : "Ver mi ficha";
   document.getElementById("panelTitulo").innerHTML = n === 15
@@ -1400,7 +1411,7 @@ let confetiActivo = false;
 function granFinal(){
   const n = (estado.nombre || "").trim();
   document.getElementById("finalMensaje").textContent =
-    (n ? n + ", encendiste" : "Encendiste") + " tus 15 estrellas y ganaste las 8 insignias. Tu primer producto ya tiene forma: no estás sola, y no llegaste tarde.";
+    (n ? n + ", encendiste" : "Encendiste") + " tus 15 estrellas y se reveló tu forma: una estrella. Así se ve la constancia, un paso a la vez, hasta brillar. No estás sola, y no llegaste tarde.";
   // reiniciar animaciones si se vuelve a ver
   final.querySelectorAll(".rayos,.estrella-grande,.destello,.final-texto").forEach(el => { el.style.animation = "none"; el.offsetHeight; el.style.animation = ""; });
   final.classList.add("ver"); final.setAttribute("aria-hidden","false");
