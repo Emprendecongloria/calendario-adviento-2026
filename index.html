@@ -431,6 +431,7 @@ input[type=date]{color-scheme:dark}
   .velo{background:none;backdrop-filter:none}
   .regalo{box-shadow:none;border:0;max-height:none;overflow:visible}
 }
+.foto-audio{display:block;width:100%;max-height:420px;object-fit:cover;object-position:center 25%;border-radius:16px;margin:.4rem 0 .9rem;border:1px solid rgba(219,151,46,.35)}
 </style>
 </head>
 <body>
@@ -607,8 +608,10 @@ const CONFIG = {
   moneda: "USD",
   // Audios y videos: pega la URL directa del .mp3 / .mp4 (o un enlace de Drive/YouTube)
   medios: {
-    10: "media/dia10.mp4", 11: "media/dia11.mp4", 12: "media/dia12.mp4", 22: "media/dia22.mp4", 23: "media/dia23.mp4", 24: "media/dia24.mp4", 25: ""
+    10: "media/dia10.mp4", 11: "media/dia11.mp4", 12: "media/dia12.mp4", 22: "media/dia22.mp4", 23: "media/dia23.mp4", 24: "media/dia24.mp4", 25: "media/dia25.m4a"
   },
+  // Foto que acompaña un audio (opcional)
+  fotos: { 25: "media/dia25.jpg" },
   // Receta del día 25 (opcional). Déjala vacía para ocultarla.
   receta: {
     titulo: "Ponqué de calabaza con pumpkin spice",
@@ -1048,7 +1051,8 @@ function medioHTML(d, tipo){
   const tit = tipo === "video" ? "Mira el video de Gloria" : "Escucha a Gloria";
   const ico = tipo === "video" ? "smart_display" : "headphones";
   let cuerpo;
-  if (/\.(mp3|m4a|wav|ogg)(\?|$)/i.test(url)) cuerpo = `<audio controls preload="none" src="${esc(url)}"></audio>`;
+  const foto = (CONFIG.fotos || {})[d];
+  if (/\.(mp3|m4a|wav|ogg)(\?|$)/i.test(url)) cuerpo = `${foto ? `<img class="foto-audio" src="${esc(foto)}" alt="Gloria con su ponqué de calabaza" loading="lazy">` : ""}<audio controls preload="metadata" src="${esc(url)}"></audio>`;
   else if (/\.(mp4|webm|mov)(\?|$)/i.test(url)) cuerpo = `<video controls preload="metadata" playsinline src="${esc(url)}"></video>`;
   else cuerpo = `<a class="btn btn-dorado" href="${esc(url)}" target="_blank" rel="noopener"><span class="ms">play_arrow</span> ${tipo==="video"?"Ver el video":"Escuchar el audio"}</a>`;
   return `<div class="bloque media"><div class="bloque-tit"><span class="ms">${ico}</span>${tit}</div>${cuerpo}</div>`;
